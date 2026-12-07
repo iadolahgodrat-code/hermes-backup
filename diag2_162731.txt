@@ -1,0 +1,1595 @@
+
+#### PROCESS
+   5090 tmux new -s hermes
+
+#### PYTHON
+/usr/bin/python3
+/bin/python3
+Python 3.10.12
+ModuleNotFoundError: No module named 'telegram'
+faster_whisper OK 1.2.1
+yaml OK 6.0.4
+AGENTS.md
+CONTRIBUTING.es.md
+CONTRIBUTING.md
+Dockerfile
+LICENSE
+README.es.md
+README.md
+README.ur-pk.md
+README.zh-CN.md
+SECURITY.es.md
+SECURITY.md
+SOUL.md
+__pycache__
+acp_adapter
+activate
+activate.fish
+activate.ps1
+agent
+approval
+apps
+assets
+batch_runner.py
+bots
+browser
+cli-config.yaml.example
+cli.py
+contributors
+cron
+docker
+docker-compose.windows.yml
+docker-compose.yml
+eslint.config.shared.mjs
+evals
+flake.lock
+flake.nix
+gateway
+hermes
+hermes_agent
+hermes_bootstrap.py
+hermes_cli
+hermes_constants.py
+hermes_constants_scratch.py
+hermes_constants_scratch_detach.py
+hermes_constants_scratch_stuck.py
+hermes_dir_acl.py
+hermes_logging.py
+hermes_platform
+hermes_scope.py
+hermes_startup_watchdog.py
+hermes_state.py
+hermes_state_common.py
+hermes_state_loop_guard.py
+hermes_state_registry.py
+hermes_time.py
+hermes_yaml.py
+install-stamp.json
+justfile
+lefthook.yml
+lineage_adoption.py
+locales
+
+#### CONFIG_TOP
+10:_config_version: 56
+20:database:
+47:runtime:
+63:attachments:
+69:plugins:
+78:model:
+420:kanban:
+436:cron:
+439:terminal:
+631:browser:
+658:tool_loop_guardrails:
+689:compression:
+1042:memory:
+1074:max_concurrent_sessions:
+1080:group_sessions_per_user: true
+1093:hosted_rooms:
+1208:streaming:
+1221:skills:
+1239:agent:
+1429:gateway:
+1538:platform_toolsets:
+1802:stt:
+1943:code_execution:
+1961:delegation:
+2013:display:
+2312:telemetry:
+2323:auth:
+2340:updates:
+2510:custom_providers:
+2519:onboarding:
+1540:  telegram: [hermes-telegram]
+1596:#       # opt-in works even though Slack text tool_progress defaults to off.
+1800:# Providers: local (free, faster-whisper) | groq (free tier) | openai (Whisper API) | mistral (Voxtral Transcribe)
+1802:stt:
+1806:  # Local whisper gets Silero VAD; cloud endpoints otherwise receive raw audio —
+1828:  #   local (faster-whisper)  -> `initial_prompt`, forwarded unchanged
+1839:    # initial_prompt: ""       # Optional faster-whisper prompt, e.g. bias Chinese output to simplified Chinese
+1840:    # --- Anti-hallucination hardening (whisper decodes junk from silence without these) ---
+1841:    # vad: true                # Silero VAD filter (default on) — silence never reaches whisper.
+1849:  #   model: "whisper-large-v3-turbo"
+1852:    model: "whisper-1"         # whisper-1 | gpt-4o-mini-transcribe | gpt-4o-transcribe | gpt-transcribe
+1871:  # accept arbitrary containers (e.g. whisper.cpp) remain unchanged.
+2026:  # Independent of show_reasoning: hiding reasoning never hides tool rows.
+2027:  # Answer-only (just the final response) is show_reasoning: false plus
+2028:  # tool_progress: off.
+2029:  # tool_progress: all
+2031:  # tool_progress, interim_assistant_messages, long_running_notifications,
+2032:  # busy_ack_detail and show_reasoning are left unset here on purpose: a value
+2038:  # tunes for mobile: tool_progress and busy_ack_detail default off (no
+2040:  # acks or heartbeats), but interim_assistant_messages and
+2067:  # Independent of tool_progress and gateway streaming.
+2071:  # interim_assistant_messages: true
+2148:  # show_reasoning: true
+
+#### CONFIG_STREAMING
+
+# ────────────────────────────────────────────────────────────────────────�
+# Gateway Streaming
+# ────────────────────────────────────────────────────────────────────────�
+# Stream tokens to messaging platforms in real-time. The bot sends a message
+# on first token, then progressively edits it as more tokens arrive.
+# Disabled by default — enable to try the streaming UX on Telegram/Discord/Slack.
+# For Telegram, partial edits are sent as plain text and only the final edit uses MarkdownV2.
+streaming:
+  enabled: false
+  # transport: edit           # "edit" = progressive editMessageText
+  # edit_interval: 0.3        # seconds between message edits
+  # buffer_threshold: 40      # chars before forcing an edit flush
+  # cursor: " ▉"              # cursor shown during streaming
+
+# =============================================================================
+# Skills Configuration
+# =============================================================================
+# Skills are reusable procedures the agent can load and follow. The agent can
+# also create new skills after completing complex tasks.
+#
+skills:
+  # Nudge the agent to create skills after complex tasks.
+  # Every N tool-calling iterations, remind the model to consider saving a skill.
+  # Set to 0 to disable.
+  creation_nudge_interval: 15
+
+  # External skill directories — share skills across tools/agents without
+  # copying them into ~/.hermes/skills/.  Each path is expanded (~ and ${VAR})
+  # and resolved to an absolute path.  External dirs are read-only: skill
+  # creation always writes to ~/.hermes/skills/.  Local skills take precedence
+
+#### CONFIG_DISPLAY
+                                              # Raise to 2 to allow workers to spawn their own subagents.
+                                              # The runtime decides from depth which children may delegate.
+  # orchestrator_enabled: true                # false = every child is a leaf, whatever max_spawn_depth says (default: true).
+  # subagent_auto_approve: false              # When a subagent hits a dangerous-command approval prompt, auto-deny (default: false)
+                                              # or auto-approve "once" (true) instead of blocking on stdin.
+                                              # The parent TUI owns stdin, so blocking would deadlock; non-interactive resolution is required.
+                                              # Both choices emit a logger.warning audit line. Flip to true only for cron/batch pipelines.
+  # inherit_mcp_toolsets: true                # When explicit child toolsets are narrowed, also keep the parent's MCP toolsets (default: true). Set false for strict intersection.
+  # model: "google/gemini-3-flash-preview"    # Override model for subagents (empty = inherit parent)
+  # provider: "openrouter"                    # Override provider for subagents (empty = inherit parent)
+  #                                           # Resolves full credentials (base_url, api_key) automatically.
+  #                                           # Supported: openrouter, nous, zai, kimi-coding, minimax
+  #                                           # Cost tip: keep the parent on a frontier model and pin
+  #                                           # delegation.model to an inexpensive one — children carry the
+  #                                           # vast majority of tokens, so this is where spend is cut while
+  #                                           # planning quality stays with the frontier parent.
+  # fallback_providers:                       # Fallback chain for delegated children (same entry format as the
+  #   - provider: "openrouter"                # top-level list). Pinned children use only a declared child chain;
+  #     model: "deepseek/deepseek-chat"       # unpinned children inherit when unset. [] disables fallback (#65038).
+
+# =============================================================================
+# Display
+# =============================================================================
+display:
+  # Use compact banner mode (hides the ASCII-art banner, shows a single line).
+  #   true:  Compact single-line banner
+  #   false: Full ASCII banner with tool/skill summary (default)
+  compact: false
+
+  # Tool progress display level (CLI, gateway, and the TUI/Desktop tool feed)
+  #   off:     Silent — no tool activity shown, just the final response
+  #   new:     Show a tool indicator only when the tool changes (skip repeats)
+  #   all:     Show every tool call with a short preview (default)
+  #   verbose: Full args, results, and debug logs (same as /verbose)
+  #   log:     Silent in chat; append every tool call to ~/.hermes/logs/tool_calls.log (gateway only)
+  # Toggle at runtime with /verbose in the CLI
+  # Independent of show_reasoning: hiding reasoning never hides tool rows.
+  # Answer-only (just the final response) is show_reasoning: false plus
+  # tool_progress: off.
+  # tool_progress: all
+
+  # tool_progress, interim_assistant_messages, long_running_notifications,
+  # busy_ack_detail and show_reasoning are left unset here on purpose: a value
+  # set under display: applies to EVERY messaging platform and replaces its
+  # built-in default. To change one platform, set it under
+  # display.platforms.<platform> instead.
+  #
+  # Per-platform defaults can be quieter than the CLI. Telegram
+  # tunes for mobile: tool_progress and busy_ack_detail default off (no
+  # per-tool breadcrumb stream, no "iteration 21/60" debug detail in busy
+  # acks or heartbeats), but interim_assistant_messages and
+  # long_running_notifications STAY ON so the user has real signal between
+  # turn start and final answer (mid-turn assistant commentary + a single
+  # edit-in-place "⏳ Working — N min" heartbeat). Override under
+  # display.platforms.telegram.
+
+  # Auto-cleanup of temporary progress bubbles after the final response lands.
+  # On platforms that support message deletion (currently Telegram), this
+  # removes the tool-progress bubble, "⏳ Still working..." notices, and
+  # context-pressure status messages once the final reply has been delivered —
+  # keeping long-running turns visible live, then tidy afterward. Failed runs
+  # leave the bubbles in place as breadcrumbs. Off by default.
+  # Per-platform override: display.platforms.telegram.cleanup_progress
+  #   true:  Delete tracked progress/status bubbles on successful turn
+  #   false: Leave everything in place (default)
+  # Example:
+  #   display:
+  #     platforms:
+  #       telegram:
+  #         cleanup_progress: true
+  cleanup_progress: false
+
+  # Natural mid-turn assistant updates.
+  # On gateway platforms, when true, completed assistant status messages are
+  # sent as separate chat messages. On the Desktop app, when true, mid-turn
+  # assistant narration streamed between tool calls is kept in the transcript
+  # instead of the bubble collapsing to only the final message on completion.
+  # Independent of tool_progress and gateway streaming.
+  #   true:  Keep/send mid-turn assistant updates (default; off on platforms
+  #          that cannot edit messages)
+  #   false: Only keep/send the final response
+  # interim_assistant_messages: true
+
+  # Opt-in: hide automatic warning/diagnostic notifications (compression, retry
+  # and fallback notices, credit/subagent failure lines, inactivity and watchdog
+  # stalls, media-delivery fallbacks, cron failure alerts) on this surface. Also
+  # hides the "returned only a silence marker" notice in groups/channels/threads:
+  # a successful turn ending on a bare [SILENT]/NO_REPLY there stays silent
+  # (failed/partial turns still show; DMs keep the notice).
+  # Requested results, approvals, clarifications and command outcomes are never
+  # hidden, and nothing is removed from the logs. Per-platform override under
+  # display.platforms.<platform>.suppress_warning_notifications.
+  suppress_warning_notifications: false
+
+  # Gateway-only long-running status heartbeats.
+  # When false, the platform does not receive periodic "⏳ Working — N min"
+  # notifications even if agent.gateway_notify_interval is non-zero. The
+  # heartbeat edits a single message in place (where the adapter supports
+  # editing) instead of posting a new bubble each interval.
+  # Default: true, including Telegram (silent agents are worse than a single
+  # edit-in-place heartbeat); false on Slack and on platforms that cannot edit.
+  # long_running_notifications: true
+
+  # Include detailed iteration/tool/status context in busy acknowledgments
+  # and long-running heartbeats. When true, busy acks show "iteration 21/60,
+  # terminal, 10 min" and the heartbeat shows "⏳ Working — 12 min,
+  # iteration 21/60, terminal". When false (Telegram, Slack and no-edit
+  # platform default), both stay terse: "Interrupting current task" and
+  # "⏳ Working — 12 min, terminal".
+  # busy_ack_detail: true
+
+  # What Enter does when Hermes is already busy (CLI and gateway platforms).
+  #   interrupt: Interrupt the current run and redirect Hermes (default)
+  #   queue:     Queue your message for the next turn
+  #   steer:     Inject your message mid-run via /steer, arriving at the agent
+  #              after the next tool call — no interrupt, no role violation.
+  #              Falls back to 'queue' if the agent isn't running yet or if
+  #              images are attached (steer only carries text).
+  # Ctrl+C (or /stop in gateway) always interrupts regardless of this setting.
+  # Toggle at runtime with /busy <interrupt|queue|steer>.
+  busy_input_mode: interrupt
+
+#### PAIRING
+"""DM pairing: code-based approval of new users on messaging platforms.
+
+Unknown users receive a one-time pairing code that the bot owner approves via the
+CLI, instead of static user-ID allowlists. Security properties (OWASP + NIST SP
+800-63-4): 8-char codes from a 32-char unambiguous alphabet via ``secrets``, 1-hour
+expiry, max 3 pending per platform, 1 request per user per 10 min, lockout after 5
+failed approvals, chmod 0600 data files, codes never logged. Storage: ~/.hermes/pairing/
+"""
+
+import contextlib
+import hashlib
+import json
+import logging
+import os
+import secrets
+import threading
+import time
+from pathlib import Path
+from typing import Optional
+
+from gateway.whatsapp_identity import expand_whatsapp_aliases, normalize_whatsapp_identifier
+from hermes_constants import get_default_hermes_root, get_hermes_dir, get_hermes_home
+from utils import atomic_json_write, file_cache_version
+
+logger = logging.getLogger(__name__)
+
+
+# Unambiguous alphabet -- excludes 0/O, 1/I to prevent confusion
+ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"
+CODE_LENGTH = 8
+
+CODE_TTL_SECONDS = 3600             # Codes expire after 1 hour
+RATE_LIMIT_SECONDS = 600            # 1 request per user per 10 minutes
+LOCKOUT_SECONDS = 3600              # Lockout duration after too many failures
+MAX_PENDING_PER_PLATFORM = 3        # Max pending codes per platform
+MAX_FAILED_ATTEMPTS = 5             # Failed approvals before lockout
+DECLINE_DEDUPE_SECONDS = 24 * 3600  # One polite decline per (platform, sender) per window (#88028)
+
+# Default pairing directory override. Deliberately ``None``: an eagerly computed
+# path would freeze the HERMES_HOME/profile context at gateway boot, ignoring later
+# context-local overrides, so the gateway and ``hermes pairing`` CLI wrote different
+# directories. ``_default_pairing_dir()`` resolves fresh per call; tests patch this.
+PAIRING_DIR = None
+
+
+# Default (non-profile-scoped) pairing directory. Left unresolved (``None``) here rather than computed
+# eagerly: this module is imported once by the long-lived gateway process at container/process boot, and
+# computing the path eagerly freezes it to whatever HERMES_HOME/profile context existed at that exact import
+# moment for the rest of the process's lifetime -- even if a context-local override (see
+# hermes_constants.set_hermes_home_override) is established afterward. A freshly-started, short-lived
+# process (e.g. the ``hermes pairing`` CLI) re-imports this module later with the final environment already
+# in place, so it never observes the stale value -- the resulting asymmetry is what made pending pairing
+# codes issued by the gateway unrecoverable while CLI-side writes to the same directory kept working
+# (NousResearch/hermes-agent#93449). ``_default_pairing_dir()`` below resolves this fresh on every call in
+# production. Tests patch this attribute directly to a concrete path for isolation (e.g.
+# ``patch("gateway.pairing.PAIRING_DIR", tmp_path)``); that continues to work unchanged, since a patched
+# (non-``None``) value takes precedence over recomputing.
+def _default_pairing_dir() -> Path:
+    return PAIRING_DIR if PAIRING_DIR is not None else get_hermes_dir("platforms/pairing", "pairing")
+
+
+def _allowlist_env_for_platform(platform: str) -> Optional[str]:
+    """Allowlist env var name for ``platform`` (its ``PlatformEntry.allowed_users_env``), or None.
+
+    Approving a code also writes the user into an already-configured allowlist (revoke removes
+    them) so the operator's list stays the visible source of truth. Platforms without one (or with
+    no allowlist configured) keep the pairing store as the sole grant record (authz union). See
+    #23778. Discovers plugins first: ``hermes pairing approve`` runs in a CLI process that may not
+    have loaded them yet."""
+    platform = (platform or "").lower().strip()
+    with contextlib.suppress(Exception):
+        from hermes_cli.plugins import discover_plugins
+        discover_plugins()  # idempotent
+    with contextlib.suppress(Exception):
+        from gateway.platform_env import authz_field
+        from gateway.platform_registry import platform_registry
+        return authz_field(platform, "allowed_users_env", platform_registry.get(platform)) or None
+    return None
+
+
+def _split_allowlist(raw: str) -> list:
+    return [uid.strip() for uid in raw.split(",") if uid.strip()]
+
+
+def _platform_uses_whatsapp_identity(platform: str) -> bool:
+    """True for Baileys WhatsApp and Meta Cloud — same phone/JID identity rules."""
+    return (platform or "").strip().lower() in {"whatsapp", "whatsapp_cloud"}
+
+
+def _normalize_user_id(platform: str, user_id: str) -> str:
+    """Normalize platform-specific user IDs before persisting / comparing them."""
+    raw_user_id = str(user_id or "").strip()
+    return (normalize_whatsapp_identifier(raw_user_id) or raw_user_id) if _platform_uses_whatsapp_identity(platform) else raw_user_id
+
+
+def _user_id_aliases(platform: str, user_id: str) -> set[str]:
+    """All known equivalent user IDs for auth / allowlist matching."""
+    raw_user_id = str(user_id or "").strip()
+    if not raw_user_id:
+        return set()
+    aliases = {raw_user_id, _normalize_user_id(platform, raw_user_id)}
+    if _platform_uses_whatsapp_identity(platform):
+        aliases.update(expand_whatsapp_aliases(raw_user_id))
+    aliases.discard("")
+    return aliases
+
+
+def _user_ids_match(platform: str, left: str, right: str) -> bool:
+    """True when two user IDs represent the same principal."""
+    left_aliases = _user_id_aliases(platform, left)
+    return bool(left_aliases and left_aliases & _user_id_aliases(platform, right))
+
+
+def _matching_ids(platform: str, approved: dict, user_id: str) -> list:
+    return [uid for uid in approved if _user_ids_match(platform, uid, user_id)]
+
+
+def _read_allowlist_env(env_var: str) -> str:
+    """Read a platform allowlist env var through the profile secret scope.
+
+    Under multiplexing the process env may hold ANOTHER profile's allowlist, so a
+    scoped miss must return empty rather than borrow it. The shared reader owns the
+    contract: a bound-scope failure propagates (never silently borrows the env),
+    while the unscoped default-profile path keeps the legacy ``os.getenv`` read.
+    Writes (``save_env_value``/``remove_env_value``) target the active profile's
+    ``.env`` / installed scope, not ``os.environ``.
+
+    See #88441.
+    """
+    from gateway.platforms._shared import get_scoped_secret
+
+    return (get_scoped_secret(env_var, "") or "").strip()
+
+
+def _configured_allowlist(platform: str):
+    """``(env_var, ids)`` for a platform whose allowlist is configured, else None.
+
+    An unconfigured allowlist means an open gateway: the pairing store stays the
+    sole grant record and we must never lock the gateway by materializing one.
+    """
+    env_var = _allowlist_env_for_platform(platform)
+    current = _read_allowlist_env(env_var) if env_var else ""
+    return (env_var, _split_allowlist(current)) if current else None
+
+
+def _write_allowlist_env(env_var: str, ids: list) -> None:
+    """Best-effort persist (empty list removes the key); the pairing store grant still authorizes via the union."""
+    with contextlib.suppress(Exception):
+        from hermes_cli.config import save_env_value, remove_env_value
+        save_env_value(env_var, ",".join(ids)) if ids else remove_env_value(env_var)
+
+
+def _sync_allowlist_add(platform: str, user_id: str) -> None:
+    """Add ``user_id`` to the platform allowlist env var IF one is configured."""
+    configured = _configured_allowlist(platform)
+    if configured is None:
+        return
+    env_var, ids = configured
+    if "*" in ids or str(user_id) in ids:
+        return
+
+#### AUTHZ
+            if any(v is False for v in verdicts):
+                return False
+            if all(v is True for v in verdicts):
+                return True
+            return None
+        return self._own_policy_authorizes_scope(source, user_id, is_group, adapter_profile)
+
+    def _own_policy_authorizes_scope(self, source, user_id, is_group, adapter_profile) -> Optional[bool]:
+        if is_group and self._adapter_group_has_sender_allowlist(source.platform, source.chat_id, profile=adapter_profile):
+            return True
+        if self._adapter_policy(source.platform, "group" if is_group else "dm", adapter_profile) != "allowlist":
+            return None
+        # Re-check DMs via the live adapter's ``_is_dm_allowed`` when present: pairing revoke can clear
+        # WHATSAPP_ALLOWED_USERS while a construction-time snapshot would keep authorizing until
+        # restart. Others keep the historical rubber-stamp.
+        if not is_group:
+            adapter = self._authorization_adapter(source.platform, profile=adapter_profile)
+            dm_check = getattr(adapter, "_is_dm_allowed", None) if adapter is not None else None
+            if callable(dm_check):
+                return bool(dm_check(user_id))
+        return True
+
+    def _adapter_extra_allowlist_authorizes(self, source, user_id, is_group) -> bool:
+        """Adapters (e.g. Telegram) that gate via config.extra.allow_from / group_allow_from
+        without setting enforces_own_access_policy."""
+        adapter = self._delivery_adapter_for(source)
+        if adapter is None:
+            return False
+        extra = _adapter_config_extra(adapter)
+
+        def _scope_allows(group: bool) -> bool:
+            # ``group_allow_from`` is a group-only list. An adapter whose ``allow_from`` is global (Telegram:
+            # "DMs + groups"; Discord: its one user list) declares ``allow_from_covers_groups``, so its groups
+            # read ``allow_from`` (plus ``group_allow_from`` only where the platform has a group user list, as
+            # the env path's _GROUP_USER_ENV); otherwise groups read ``group_allow_from`` alone.
+            keys = ("group_allow_from",) if group else ("allow_from",)
+            if group and getattr(adapter, "allow_from_covers_groups", False) is True:
+                keys = ("allow_from", "group_allow_from") if source.platform in _GROUP_USER_ENV else ("allow_from",)
+            adapter_allow = [entry for key in keys for entry in _coerce_allow_set(extra.get(key))]
+            if not adapter_allow:
+                # Plugin platforms (e.g. Buzz) spell their env allowlist as ``extra.allowed_users``;
+                # under multiplex only the default profile's list reaches the env (first-writer-wins
+                # bridge), so read the live adapter's.
+                entry = _registry_entry(source.platform)
+                if authz_field(source.platform.value, "allowed_users_env", entry):
+                    # Buzz) carry the same operator-configured allowlist in
+                    # ``PlatformConfig.extra.allowed_users``. An absent/empty entry changes nothing here — the
+                    # default-deny below still applies. See #82871, #98738.
+                    adapter_allow = extra.get("allowed_users")
+            if not adapter_allow:
+                return False
+            allowed = _coerce_allow_set(adapter_allow)
+            normalize = getattr(adapter, "normalize_user_id", None)
+            if callable(normalize):
+                # Ids and entries may spell the same principal differently (Buzz hex vs npub).
+                allowed = {normalize(entry) or entry for entry in allowed}
+            return _allows(allowed, user_id)
+
+        # A blank chat_type could be either scope: admit only when BOTH scope readings
+        # do, so the DM list cannot admit an ambiguous group message (and vice versa) —
+        # mirrors slash_access.policy_for_source's intersection rule.
+        if not str(getattr(source, "chat_type", "") or "").strip():
+            return _scope_allows(True) and _scope_allows(False)
+        return _scope_allows(is_group)
+
+    def _adapter_resolved_allowlist_ids(self, source) -> set[str]:
+        is_group = chat_type_norm in _GROUP_CHAT_TYPES
+        is_group_or_forum = chat_type_norm in _GROUP_FORUM_TYPES
+        if self._chat_scoped_grant(source, adapter_profile, is_group, allow_adapter_delegation):
+            return True
+        user_id = source.user_id
+        if not user_id:
+            return False
+
+        entry = _registry_entry(source.platform)
+        platform_allow_env = authz_field(source.platform.value, "allowed_users_env", entry) or ""
+        platform_allow_all_var = authz_field(source.platform.value, "allow_all_env", entry) or ""
+        if platform_allow_all_var and _env_truthy(platform_allow_all_var):
+            return True
+        # Adapter-verified role auth (Discord DISCORD_ALLOWED_ROLES). ``is True``: no MagicMock pass.
+        if allow_adapter_delegation and getattr(source, "role_authorized", False) is True:
+            return True
+        # Pairing store: a first-class grant created only by an operator approving a code. Honored as
+        # a UNION with the allowlist (approval also mirrors into it).
+        pairing_store = self._pairing_store_for(source)
+        if pairing_store is not None and pairing_store.is_approved(source.platform.value if source.platform else "", user_id):
+            return True
+
+        platform_allowlist = _auth_env(platform_allow_env)
+        group_user_allowlist = _auth_env(_GROUP_USER_ENV.get(source.platform, "")) if is_group_or_forum else ""
+        group_chat_allowlist = _auth_env(_group_chat_env(source.platform, entry)) if is_group_or_forum else ""
+        global_allowlist = _auth_env("GATEWAY_ALLOWED_USERS")
+
+        if not (platform_allowlist or group_user_allowlist or group_chat_allowlist or global_allowlist):
+            # No env allowlist: own-policy adapters gate at intake (see _own_policy_authorizes).
+            if allow_adapter_delegation and self._adapter_flag(source.platform, "enforces_own_access_policy", adapter_profile):
+                verdict = self._own_policy_authorizes(source, user_id, is_group, adapter_profile)
+                if verdict is not None:
+                    return verdict
+            if self._adapter_extra_allowlist_authorizes(source, user_id, is_group):
+                return True
+            return _env_truthy("GATEWAY_ALLOW_ALL_USERS")
+
+        if is_group_or_forum and source.chat_id:
+            # Telegram group traffic authorized by chat ID (TELEGRAM_GROUP_ALLOWED_USERS gates the sender).
+            if group_chat_allowlist and _allows(_coerce_allow_set(group_chat_allowlist), source.chat_id):
+                return True
+            if (
+                source.platform == Platform.TELEGRAM and group_user_allowlist
+                and self._legacy_telegram_chat_grant(source, group_user_allowlist)
+            ):
+                return True
+
+        # TELEGRAM_GROUP_ALLOWED_USERS is group-scoped (no DM access); TELEGRAM_ALLOWED_USERS is platform-wide.
+        allowed_ids = (
+            _coerce_allow_set(platform_allowlist)
+            | _coerce_allow_set(group_user_allowlist)
+            | _coerce_allow_set(global_allowlist)
+        )
+        if platform_allowlist:
+            allowed_ids |= self._adapter_resolved_allowlist_ids(source)
+        return "*" in allowed_ids or _principal_matches_allowlist(source, user_id, allowed_ids)
+
+    def _get_unauthorized_dm_behavior(self, platform: Optional[Platform], *, profile: Optional[str] = None) -> str:
+        """How unauthorized DMs are handled ("pair" / "ignore" / "decline") for a platform.
+
+        Order: explicit per-platform config; Email → "ignore" (inboxes hold arbitrary mail); explicit
+        non-default global; adapter dm_policy (pairing → "pair", allowlist/disabled → "ignore"); any
+        configured allowlist → "ignore" (spamming unknown contacts with codes is noisy and leaks); else "pair".
+
+        1. 2. Email defaults to ``"ignore"`` unless explicitly opted into pairing. 3. Explicit global
+        ``unauthorized_dm_behavior`` in config — wins for chat-shaped platforms when no per-platform
+        override is set. 4. When an adapter-level DM policy opts into pairing or silent drop, honor it. 5.
+        When an allowlist (``PLATFORM_ALLOWED_USERS``, ``PLATFORM_GROUP_ALLOWED_USERS`` /
+        ``PLATFORM_GROUP_ALLOWED_CHATS``, or ``GATEWAY_ALLOWED_USERS``) is configured, default to
+        ``"ignore"`` — the allowlist signals that the owner has deliberately restricted access; spamming
+        unknown contacts with pairing codes is both noisy and a potential info-leak. (#9337) 6.
+        """
+        config = getattr(self, "config", None)
+        if (
+            config and hasattr(config, "get_unauthorized_dm_behavior") and platform
+            and "unauthorized_dm_behavior" in self._config_extra(platform)
+        ):
+            return config.get_unauthorized_dm_behavior(platform)
+        if platform == Platform.EMAIL:
+            return "ignore"
+        if config and hasattr(config, "unauthorized_dm_behavior") and config.unauthorized_dm_behavior != "pair":
+            return config.unauthorized_dm_behavior
+
+        allowlist_keys = ["GATEWAY_ALLOWED_USERS"]
+        if platform:
+            dm_policy = self._adapter_policy(platform, "dm", profile)
+            if not dm_policy:
+                dm_policy = str(self._config_extra(platform).get("dm_policy") or "").strip().lower()
+            if dm_policy == "pairing":
+                return "pair"
+            if dm_policy in {"allowlist", "disabled"}:
+                return "ignore"
+            entry = _registry_entry(platform)
+            # A group allowlist alone must not silence DM pairing: only platforms that opt in.
+            if authz_field(platform.value, "allowlist_suppresses_pairing", entry):
+                allowlist_keys = [authz_field(platform.value, "allowed_users_env", entry) or "",
+                                  _GROUP_USER_ENV.get(platform), _group_chat_env(platform, entry), *allowlist_keys]
+        if any(key and _auth_env(key).strip() for key in allowlist_keys):
+            return "ignore"
+        return "pair"
+/home/container/.hermes/hermes-agent/gateway/authz_mixin.py:952:    def _get_unauthorized_dm_behavior(self, platform: Optional[Platform], *, profile: Optional[str] = None) -> str:
+/home/container/.hermes/hermes-agent/gateway/run_inbound.py:237:            behavior = self._get_unauthorized_dm_behavior(source.platform, profile=source.profile) if pairable_dm else None
+
+#### ADAPTER_AUTH
+    def _telegram_auth_env_configured(self) -> bool:
+        """Return True when Telegram auth env vars make an early decision safe."""
+        keys = (
+            "TELEGRAM_ALLOWED_USERS", "TELEGRAM_GROUP_ALLOWED_USERS", "TELEGRAM_GROUP_ALLOWED_CHATS",
+            "TELEGRAM_ALLOW_ALL_USERS", "GATEWAY_ALLOWED_USERS", "GATEWAY_ALLOW_ALL_USERS")
+        return any(_scoped_gate_env(key).strip() for key in keys)
+
+    def _should_pass_unauthorized_dm_for_pairing(self, source) -> bool:
+        """True when an unauthorized DM must still reach the gateway for an outbound reply
+        (``unauthorized_dm_behavior`` resolves to anything but ``ignore`` — a pairing code or a
+        one-time decline — incl. an allowlist plus an explicit platform override)."""
+        if source.chat_type != "dm":
+            return False
+        # Bound-handler ``__self__`` is None under multiplex; ``gateway_runner`` survives that wrapping.
+        runner = getattr(getattr(self, "_message_handler", None), "__self__", None) or getattr(self, "gateway_runner", None)
+        behavior_fn = getattr(runner, "_get_unauthorized_dm_behavior", None)
+        if callable(behavior_fn):
+            try:
+                profile = getattr(source, "profile", None) or getattr(self, "_owner_profile", None)
+                return behavior_fn(Platform.TELEGRAM, profile=profile) != "ignore"
+            except Exception:
+                logger.debug("[Telegram] Failed to resolve unauthorized DM behavior; falling back to adapter-local override", exc_info=True)
+        extra = getattr(getattr(self, "config", None), "extra", None) or {}
+        return str(extra.get("unauthorized_dm_behavior", "")).strip().lower() in ("pair", "decline")
+
+    def _is_user_authorized_from_message(self, message: Message) -> bool:
+        """Intake auth prefilter, run BEFORE batching/event construction/group observation.
+
+        Only rejects when it can make the same context-aware decision the runner would; unknown DMs pass through when
+        there is no allowlist or pairing is the unauthorized-DM behavior."""
+        refresh_telegram_gates(self)
+        source = self._source_from_message_for_auth(message)
+        user_id = source.user_id
+        # No identity → service message or channel post without sender_chat; defer to message gating.
+        if not user_id:
+            return True
+        authorized: Optional[bool] = None
+        # allow_from (everywhere) / group_allow_from (groups) GRANT; a miss defers to the runner's union (#68716).
+        is_group = (source.chat_type or "") in ("group", "forum", "channel")
+        lists = [self.config.extra.get(key) for key in (("allow_from", "group_allow_from") if is_group else ("allow_from",))]
+        adapter_allow_from = None if all(v is None for v in lists) else set().union(*map(_coerce_allow_set, lists))
+        if adapter_allow_from is not None and {user_id, "*"} & adapter_allow_from:
+            return True
+        # Instance-level override only (tests): the class method _is_callback_user_authorized is for
+        # inline buttons and must not become a user-id-only shortcut for real messages.
+        callback_auth = self.__dict__.get("_is_callback_user_authorized")
+        if callable(callback_auth):
+            with contextlib.suppress(Exception):
+                authorized = bool(callback_auth(
+                    user_id, chat_id=source.chat_id, chat_type=source.chat_type, thread_id=source.thread_id,
+                    user_name=source.user_name))
+        if authorized is None:
+            # Runner's full auth chain; prefer the set_authorization_check callback (survives multiplex
+            # handler wrapping, unlike bound-handler __self__).
+            auth_fn = self._legacy_runner_auth_fn()
+            has_callback = getattr(self, "_authorization_check", None) is not None
+            if has_callback or auth_fn is not None:
+                # No allowlist → unknown DMs must reach pairing, not be default-denied here.
+                if adapter_allow_from is None and not self._telegram_auth_env_configured():
+                    return True
+                decision = self._is_sender_authorized(
+                    user_id, chat_type=source.chat_type, chat_id=source.chat_id, is_bot=source.is_bot,
+                    thread_id=source.thread_id) if has_callback else None
+                if decision is not None:
+                    authorized = decision
+                elif auth_fn is not None:
+                    try:
+                        authorized = bool(auth_fn(source))
+                    except Exception:
+                        logger.debug("[Telegram] Falling back to env-only auth for user %s", user_id, exc_info=True)
+        if authorized is None:
+            authorized = self._env_allowlist_decision(user_id)
+            if authorized is None and adapter_allow_from is None:
+                return True
+        if authorized:
+            return True
+        # Unauthorized DM the gateway would pair: forward so pairing can run.
+        return self._should_pass_unauthorized_dm_for_pairing(source)
+
+    @classmethod
+
+#### ADAPTER_BLOCKED
+    async def _ensure_forum_commands(self, message) -> None:
+        """Lazy-register bot commands for forum supergroups (topics don't inherit AllGroupChats scope;
+        Telegram resolves via BotCommandScopeChat)."""
+        async with self._forum_lock:
+            try:
+                chat = getattr(message, "chat", None)
+                if not chat or not getattr(chat, "is_forum", False):
+                    return
+                chat_id = int(chat.id)
+                if chat_id in self._forum_command_registered:
+                    return
+                from telegram import BotCommandScopeChat
+                from hermes_cli.commands_platforms import telegram_menu_commands, telegram_menu_max_commands
+                menu_commands, _ = await asyncio.to_thread(
+                    telegram_menu_commands, max_commands=telegram_menu_max_commands())
+                bot_commands = self._bot_commands(menu_commands)
+                await self._bot.set_my_commands(bot_commands, scope=BotCommandScopeChat(chat_id=chat_id))
+                self._forum_command_registered.add(chat_id)
+                logger.info("[%s] Lazy-registered %d commands for forum chat %s", self.name, len(bot_commands), chat_id)
+            except Exception as e:
+                logger.warning("[%s] Forum command lazy-registration failed: %s", self.name, _redact_telegram_error_text(e))
+
+    _effective_update_message = staticmethod(effective_update_message)
+
+    def _log_blocked_user(self, msg, *, level=logging.WARNING, what: str = "unauthorized user") -> None:
+        logger.log(
+            level, "[Telegram] Blocked %s %s in chat %s", what, getattr(getattr(msg, "from_user", None), "id", None),
+            getattr(getattr(msg, "chat", None), "id", None))
+
+    def _gate_or_observe(self, msg, update, msg_type: MessageType) -> bool:
+        """Group trigger gate; observes unmentioned chatter when configured. True = proceed."""
+        if self._should_process_message(msg):
+            return True
+        if self._should_observe_unmentioned_group_message(msg):
+            self._observe_unmentioned_group_message(msg, msg_type, update_id=update.update_id)
+        return False
+
+    async def _build_triggered_event(self, msg, update, msg_type: MessageType) -> MessageEvent:
+        """Event for an addressed text/command: trigger text cleaned (sole addressee only), replied-to
+        media cached, attribution applied."""
+        from plugins.platforms.telegram.telegram_context import group_trigger_text
+        event = self._build_message_event(msg, msg_type, update_id=update.update_id)
+        event.text = group_trigger_text(self, msg, event.text)
+        await self._cache_replied_media(msg, event)
+        return self._apply_telegram_group_observe_attribution(event)
+
+    async def _handle_text_message(self, update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
+        """Handle incoming text (or text-less ``rich_message`` blocks); buffers client-split chunks into one event."""
+        msg = self._effective_update_message(update)
+        if not msg or not (msg.text or rich_message_text(msg)):
+            return
+        # Auth check first: blocked users must not reach batching, the observed transcript, or the agent.
+        if not self._is_user_authorized_from_message(msg):
+            self._log_blocked_user(msg)
+            return
+        if await self.consume_vault_code_reply(msg):  # a one-time code: deleted, handed over, never a turn
+            return
+        if not self._gate_or_observe(msg, update, MessageType.TEXT):
+            return
+        await self._ensure_forum_commands(update.message)
+        self._enqueue_text_event(await self._build_triggered_event(msg, update, MessageType.TEXT))
+
+    async def _handle_command(self, update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
+        """Handle incoming command messages."""
+        msg = self._effective_update_message(update)
+        if not msg or not msg.text:
+            return
+        if not self._should_process_message(msg, is_command=True):
+            return
+        if not self._is_user_authorized_from_message(msg):
+            self._log_blocked_user(msg)
+            return
+        await self._ensure_forum_commands(msg)
+        event = await self._build_triggered_event(msg, update, MessageType.COMMAND)
+        # A >4096-char command paste arrives as a near-limit COMMAND chunk plus TEXT continuations; dispatching
+        # immediately would orphan them. Near-limit commands go through text batching.
+        if len(event.text or "") >= self._SPLIT_THRESHOLD:
+            event._lobby_split_owner = self._root_lobby_key(msg)  # type: ignore[attr-defined]  # admits continuations past ignore_root_dm
+            self._enqueue_text_event(event)
+            return
+        await self.handle_message(event)
+
+    async def _handle_location_message(self, update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
+        """Handle incoming location/venue pin messages."""
+        msg = self._effective_update_message(update)
+        if not msg:
+            return
+        if not self._is_user_authorized_from_message(msg):
+            self._log_blocked_user(msg)
+            return
+        venue = getattr(msg, "venue", None)
+        location = getattr(venue, "location", None) if venue else getattr(msg, "location", None)
+        if not location:
+            return
+        lat, lon = getattr(location, "latitude", None), getattr(location, "longitude", None)
+        # Before the gate: a GPS tick in place is not new input, observed or not (#151333).
+        if lat is None or lon is None or is_redundant_live_refresh(self, msg, location, lat, lon):
+            return
+        if not self._gate_or_observe(msg, update, MessageType.LOCATION):
+            return
+        parts = ["[The user shared a location pin.]"]
+
+#### CALLBACK
+    async def _handle_callback_query(self, update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
+        """Dispatch inline keyboard button clicks on the callback_data prefix."""
+        query = update.callback_query
+        if not query:
+            return
+        self._accept_update()
+        data = query.data or ""
+        cb = self._callback_ctx(query)
+        # Model picker / generic choice picker (/reasoning, /fast) need a chat id.
+        for prefixes, handler, states in (
+            (("mp:", "mpg:", "mpv:", "mm:", "mc:", "mb", "mx", "mg:"), self._handle_model_picker_callback, "_model_picker_state"),
+            (("cp:",), self._handle_choice_picker_callback, "_choice_picker_state")):
+            if data.startswith(prefixes):
+                chat_id = str(query.message.chat_id) if query.message else None
+                state = getattr(self, states).get(chat_id) or {}  # one gate for every picker: admitted, then its opener or an admin
+                if chat_id and await self._callback_authorized(query, cb, _unauthorized()):
+                    # Old cards keep their callback_data after a restart; bind taps to the sent message.
+                    tapped = getattr(query.message, "message_id", None)
+                    if state and None not in (state.get("msg_id"), tapped) and str(state["msg_id"]) != str(tapped):
+                        await answer_or_note(self, query, _toast("platform.telegram.picker.expired_rerun"))
+                        return
+                    if not await refuse_tap(query, picker_refusal(
+                            state.get("on_model_selected") or state.get("on_choice_selected"), query.from_user.id,
+                            extra=self.config.extra)):
+                        await handler(query, data, chat_id)
+                return
+        for prefix, handler in (
+            ("gt:", self._handle_gmail_triage_callback), ("ea:", self._handle_exec_approval_callback),
+            ("sc:", self._handle_slash_confirm_callback), ("cl:", self._handle_clarify_callback),
+            ("update_prompt:", self._handle_update_prompt_callback)):
+            if data.startswith(prefix):
+                await handler(query, data, cb)
+                return
+        logger.debug("[%s] unhandled callback query (data=%r)", self.name, data[:64])
+        await answer_callback(query)  # no handler owns it (stale build, data-less game tap): ack anyway or it spins (#78788)
+
+    async def _claim_callback_state(self, query, cb: dict[str, Any], state: dict, key, denial: str, resolved: str, *, pop: bool = True):
+        """Auth-gate a button tap, then claim its pending entry; None (after answering) when refused or expired."""
+        if not await self._callback_authorized(query, cb, denial):
+            return None
+        session_key = state.pop(key, None) if pop else state.get(key)
+        if not session_key=***
+            await answer_callback(query, resolved)
+        return session_key
+
+    async def _handle_exec_approval_callback(self, query, data: str, cb: dict[str, Any]) -> None:
+        """``ea:<choice>:<approval_id>`` — resolve a pending exec approval."""
+        parts = data.split(":", 2)
+        if len(parts) != 3:
+            return
+        choice = parts[1]  # once, session, always, deny
+        try:
+            approval_id = int(parts[2])
+        except (ValueError, IndexError):
+            return await answer_callback(query, _toast("platform.telegram.approval.toast_invalid_data"))
+        resolved = _toast("platform.telegram.approval.toast_already_resolved")
+        if not (session_key := await self._claim_callback_state(
+                query, cb, self._approval_state, approval_id, _unauthorized(), resolved, pop=False)):
+            return
+        from gateway.approval_actor import approval_refusal, refusal_text
+        request_id = self._approval_request_ids.get(approval_id)
+        if requester := approval_refusal(session_key, getattr(query.from_user, "id", ""), extra=self.config.extra, request_id=request_id, choice=choice):
+            return await answer_callback(query, refusal_text(requester)[:_TOAST_LIMIT], show_alert=True)
+        if not self._approval_state.pop(approval_id, None):  # a concurrent tap claimed it first
+            return await answer_callback(query, resolved)
+        self._approval_request_ids.pop(approval_id, None)
+        user_display = getattr(query.from_user, "first_name", None) or t("platform.telegram.user_fallback")
+        try:  # resolve FIRST, render after: a tap after the wait timed out (count == 0) is not "Approved" (#63501)
+            from approval.gate import resolve_gateway_approval_card
+            count = resolve_gateway_approval_card(session_key, choice, request_id,
+                                                  actor_id=getattr(query.from_user, "id", ""), extra=self.config.extra)
+            logger.info("Telegram button resolved %d approval(s) for session %s (choice=%s, user=%s)", count, session_key, choice, getattr(query.from_user, "id", None))
+        except Exception as exc:
+            logger.error("Failed to resolve gateway approval from Telegram button: %s", exc)
+            count = 0
+        if count:
+            label_key = {"once": "resolved_once", "session": "resolved_session", "always": "resolved_always", "deny": "resolved_deny"}.get(
+                choice, "resolved_generic")
+            label = t(f"platform.telegram.approval.{label_key}")
+            edit_text = t("platform.telegram.approval.resolved_by_user", label=label, user=user_display)
+        else:
+
+#### REACTIONS
+    def _normalize_platform_event(self, update) -> Optional[dict[str, Any]]:
+        """Map a PTB update to a ``{platform, event_type, payload}`` envelope (hooks.md contracts), or
+        ``None`` for types without one."""
+        if getattr(update, "message_reaction", None) is not None:
+            return self._normalize_reaction_event(update)
+        if getattr(update, "edited_message", None) is not None:
+            return self._normalize_message_edited_event(update)
+        return None
+
+    @staticmethod
+    def _is_id_like(value: Any) -> bool:
+        return not isinstance(value, bool) and isinstance(value, (str, int))
+
+    def _normalize_reaction_event(self, update) -> Optional[dict[str, Any]]:
+        """``message_reaction`` → ``reaction`` event: emojis (unicode), custom_emoji_ids, chat_id,
+        message_id, thread_id (always None — reactions carry none)."""
+        mr = getattr(update, "message_reaction", None)
+        if mr is None:
+            return None
+        chat = getattr(mr, "chat", None)
+        new_reaction = getattr(mr, "new_reaction", None) or []
+        if not isinstance(new_reaction, (list, tuple)):
+            return None
+        chat_id = getattr(chat, "id", None) if chat is not None else None
+        message_id = getattr(mr, "message_id", None)
+        if not self._is_id_like(chat_id) or not self._is_id_like(message_id):
+            return None
+        emojis: list[str] = []
+        custom_emoji_ids: list[str] = []
+        for r in new_reaction[:64]:
+            emoji = getattr(r, "emoji", None)
+            if isinstance(emoji, str) and emoji:
+                emojis.append(emoji[:64])
+            custom_id = getattr(r, "custom_emoji_id", None)
+            if self._is_id_like(custom_id):
+                custom_emoji_ids.append(str(custom_id)[:128])
+        return {
+            "platform": "telegram",
+            "event_type": "reaction",
+            "payload": {
+                "emojis": emojis, "custom_emoji_ids": custom_emoji_ids, "chat_id": str(chat_id)[:128],
+                "message_id": str(message_id)[:128], "thread_id": None},
+        }
+
+    def _normalize_message_edited_event(self, update) -> Optional[dict[str, Any]]:
+        """``edited_message`` → ``message_edited`` event (v1, additive): chat_id, message_id, thread_id
+        (forum topic), text (edited text or caption, bounded), edited_at (ISO 8601 UTC or None)."""
+        message = getattr(update, "edited_message", None)
+        if message is None:
+            return None
+        chat = getattr(message, "chat", None)
+        chat_id = getattr(chat, "id", None) if chat is not None else None
+        message_id = getattr(message, "message_id", None)
+        if not self._is_id_like(chat_id) or not self._is_id_like(message_id):
+            return None
+        text = getattr(message, "text", None) or getattr(message, "caption", None)
+        if not isinstance(text, str):
+            text = None
+        thread_id = None
+        thread_id_raw = getattr(message, "message_thread_id", None)
+        if self._is_id_like(thread_id_raw) and bool(getattr(message, "is_topic_message", False)):
+            thread_id = str(thread_id_raw)[:128]
+        edited_at = None
+        edit_date = getattr(message, "edit_date", None)
+        try:
+            if edit_date is not None and hasattr(edit_date, "isoformat"):
+                edited_at = str(edit_date.isoformat())[:64]
+        except Exception:
+            edited_at = None
+        return {
+            "platform": "telegram",
+            "event_type": "message_edited",
+            "payload": {
+                "chat_id": str(chat_id)[:128], "message_id": str(message_id)[:128], "thread_id": thread_id,
+                "text": text[:8192] if text is not None else None, "edited_at": edited_at},
+        }
+
+    def _accept_update(self) -> None:
+        """Handoff is irreversible for replay purposes, even if later work raises/cancels."""
+        admission = getattr(self, "_update_admission", None)
+        claim = admission.get() if admission is not None else None
+        if claim is not None:
+
+    @staticmethod
+    def _edit_revision(message, update_id: Optional[int]) -> Optional[str]:
+        """Identity of one edit of a message, None for a new send. ``edit_date`` has whole-second
+        resolution, so two edits in one second would share it: the update id is unique per edit and
+        stable on redelivery; without one, the edited text tells same-second edits apart."""
+        edit_date = getattr(message, "edit_date", None)
+        if not hasattr(edit_date, "timestamp"):
+            return None
+        if update_id is not None:
+            return f"u{update_id}"
+        text = (getattr(message, "text", None) or getattr(message, "caption", None) or "").encode()
+        return f"{int(edit_date.timestamp())}.{hashlib.sha256(text).hexdigest()[:16]}"
+
+    # -- Message reactions (processing lifecycle) --
+
+    def _reactions_enabled(self) -> bool:
+        """Reactions: scoped ``TELEGRAM_REACTIONS`` → ``extra.reactions`` (YAML, per profile) → off.
+
+        An explicit env var wins over YAML, so the stock ``reactions: false`` every install
+        materializes cannot silently kill a documented ``TELEGRAM_REACTIONS=true`` (#109032). Under
+        multiplex a scoped miss falls to the profile's own YAML, never another profile's env (#72348).
+        """
+        configured = _extra_or_secret(self.config.extra, "reactions", "TELEGRAM_REACTIONS", None)
+        if configured is None:
+            return False
+        return str(configured).lower() not in {"false", "0", "no"}
+
+    async def _set_reaction(self, chat_id: str, message_id: str, emoji: Optional[str]) -> bool:
+        """Set a single emoji reaction (``None`` clears all bot-set reactions, the documented Bot API way)."""
+        if not self._bot:
+            return False
+        try:
+            await self._bot.set_message_reaction(chat_id=normalize_telegram_chat_id(chat_id), message_id=int(message_id), reaction=emoji)
+            return True
+        except Exception as e:
+            if emoji is None:
+                logger.debug("[%s] clear reactions failed: %s", self.name, _redact_telegram_error_text(e))
+            else:
+                logger.debug("[%s] set_message_reaction failed (%s): %s", self.name, emoji, _redact_telegram_error_text(e))
+            return False
+
+    async def _clear_reactions(self, chat_id: str, message_id: str) -> bool:
+        """Clear all bot-set reactions."""
+        return await self._set_reaction(chat_id, message_id, None)
+
+    async def on_processing_start(self, event: MessageEvent) -> None:
+        """Add an in-progress reaction when message processing begins."""
+        if not self._reactions_enabled():
+            return
+        chat_id = getattr(event.source, "chat_id", None)
+        message_id = getattr(event, "message_id", None)
+        if chat_id and message_id:
+            await self._set_reaction(chat_id, message_id, "\U0001f440")
+
+    async def on_processing_complete(self, event: MessageEvent, outcome: ProcessingOutcome) -> None:
+        """Swap the in-progress reaction for a final success/failure reaction (set_message_reaction
+        replaces, not adds); CANCELLED explicitly clears the 👀."""
+        if not self._reactions_enabled():
+            return
+        chat_id = getattr(event.source, "chat_id", None)
+        message_id = getattr(event, "message_id", None)
+        if not (chat_id and message_id):
+            return
+        if outcome == ProcessingOutcome.CANCELLED:
+            await self._clear_reactions(chat_id, message_id)
+        else:
+            await self._set_reaction(chat_id, message_id, "\U0001f44d" if outcome == ProcessingOutcome.SUCCESS else "\U0001f44e")
+
+
+# -- Plugin registration glue: register(ctx) plus the hook implementations (adapter factory, YAML→env/extra
+# config, setup wizard, standalone sender).
+# ────────────────────────────────────────────────────────────────────────�
+# #3823) Added when the Telegram adapter (+ its telegram_network satellite) moved from gateway/platforms/
+# into this bundled plugin. Mirrors the Discord (#24356) / Slack migrations: a register(ctx) entry point
+# plus hook implementations that replace the per-platform core touchpoints (the Platform.TELEGRAM branch in
+# gateway/run.py, the telegram_cfg YAML→env/extra block in gateway/config.py, the _setup_telegram wizard +
+# _PLATFORMS["telegram"] static dict in hermes_cli/{setup,gateway}.py; the out-of-process sender lives in
+# standalone.py as standalone_sender_fn). Telegram uses the generic token connected check, so no is_connected override
+# is needed. ─────────────────────────────────────────────────────────────────────
+def _build_adapter(config):
+
+#### DRAFT
+    def _should_attempt_rich_draft(self, content: str) -> bool:
+        return bool(
+            getattr(self, "_rich_messages_enabled", True)
+            and getattr(self, "_rich_drafts_enabled", False)
+            and not getattr(self, "_rich_send_disabled", False)
+            and not getattr(self, "_rich_draft_disabled", False)
+            and self._rich_content_ok(content))
+
+    async def _try_send_rich_draft(self, chat_id: str, draft_id: int, content: str, metadata: Optional[dict[str, Any]]) -> bool:
+        """Emit one ``sendRichMessageDraft`` frame; True on success. Frames are ephemeral, so any failure
+        returns False and the caller renders the legacy draft; capability failures latch off."""
+        payload: dict[str, Any] = {
+            "chat_id": normalize_telegram_chat_id(chat_id), "draft_id": int(draft_id), "rich_message": self._rich_message_payload(content)}
+        payload.update(self._thread_kwargs_for_draft(chat_id, metadata))
+        try:
+            return bool(await _await_with_thread_deadline(
+                self._bot.do_api_request("sendRichMessageDraft", api_kwargs=payload),
+                timeout=_TEXT_SEND_DEADLINE, label="telegram-send", dump_on_blocked_loop=False))
+        except Exception as exc:
+            if _flood_window.note_flood(self, chat_id, exc):
+                return False
+            if self._is_rich_capability_error(exc):
+                self._rich_draft_disabled = True
+                logger.debug(
+                    "[%s] sendRichMessageDraft unsupported (%s) — using legacy drafts", self.name, _redact_telegram_error_text(exc))
+            else:
+                logger.debug(
+                    "[%s] sendRichMessageDraft transient failure (%s) — legacy draft this frame", self.name,
+                    _redact_telegram_error_text(exc))
+            return False
+
+    async def _drain_polling_connections(self) -> None:
+
+#### PLUGIN_DOC
+# plugins/ — plugin kinds, compat contract, in-tree policy
+
+Applies on top of the root `AGENTS.md`. Authoring guide + canonical compat contract:
+`website/docs/developer-guide/plugins/index.md`. Per-kind guides: `memory-provider-plugin.md`,
+`model-provider-plugin.md`, `context-engine-plugin.md`, `image-gen-provider-plugin.md`, ...
+
+## Plugins never touch core (Teknium, May 2026)
+
+Plugins live in their own directory and work within the ABCs / hooks / `ctx` surface we provide.
+A plugin MUST NOT modify `run_agent.py`, `cli.py`, `gateway/run.py`, `hermes_cli/main.py`, etc.
+If it needs a capability the framework lacks, widen the **generic** plugin surface (new hook, new
+ctx method) and have the plugin use it — never hardcode plugin-specific logic into core (PR #5295
+removed 95 lines of hardcoded honcho argparse from `main.py`). Plugin setup goes through
+`hermes memory setup` → `provider.post_setup(hermes_home, config)`, never a parallel top-level
+command. A hook with no concrete consumer is speculative infrastructure and is rejected (root).
+
+## What may live in this tree (policy)
+
+- **No new in-tree memory providers (May 2026).** `plugins/memory/` is closed (byterover,
+  retaindb moved to hermes-labs-plugins Nov 2026: nobody took them over). hindsight (Sep 2026), honcho, supermemory,
+  mem0, openviking and holographic (Oct 2026) moved to the plugin catalog — `plugin-catalog/<name>.yaml`, auto-installed by
+  `hermes_cli/memory_provider_migration.py` for homes still configured for them. Core keeps no
+  provider-specific code for them: a provider owns its profile setup through
+  `MemoryProvider.on_profile_created` / `on_profile_renamed` and its dashboard config file through
+  `storage=STORAGE_PROVIDER` + `read_config_fields` / `write_config_fields`. Host-side code that
+  still needs a provider module resolves it through `plugins.memory.import_provider_module`,
+  never a `plugins.memory.<name>` import. New
+  backends ship as standalone repos implementing the same `MemoryProvider` ABC, discovered through
+  the same path, integrated via `hermes memory setup` / `post_setup()`.
+- **Other features that leave core** (Home Assistant platform + toolset, Oct 2026 →
+  `plugin-catalog/homeassistant.yaml`; Spotify toolset → `plugin-catalog/spotify.yaml`; Singularity
+  terminal backend → `plugin-catalog/singularity.yaml`) keep their
+  names/config/env and get a row in
+  `hermes_cli/left_core_migration/rows.py::LEFT_CORE` (catalog plugin + read-only "this home uses it"
+  predicate); `hermes update` and agent/gateway start install the plugin for homes that used it.
+  Installing and converting core-era state are separate steps: the toolset-scope conversion runs
+  once per home and row (`_left_core_scoped` in config.yaml) even when the plugin is already there.
+  The automatic install also happens once per home and row (`_left_core_installed`, written only
+  once the plugin dir exists): a later `hermes plugins remove` sticks, a failed install retries.
+  Core special cases become `PlatformEntry` seams the plugin sets (`trusted_inbound`,
+  `display_tier`, `shared_env_prefixes`), never a name check. A core `hermes auth <name>` login
+  becomes the plugin's own `hermes <name>` command (row field `cli`; the old spelling prints the new one),
+  and a nested core command becomes a top-level plugin command (`command` + `old_command`:
+  `hermes mcp serve` → `hermes mcp-serve`). A feature with no in-home signal (MCP clients live
+  outside Hermes) gets an `in_use` that is always False: hint only, never an automatic install.
+  A built-in terminal backend leaves its name off `BUILTIN_BACKEND_NAMES` so the plugin can register it
+  (row field `terminal_backend`: unknown-backend errors name the install command).
+  A model provider that leaves core (GitHub Copilot → `github-copilot`) lists its ids and aliases
+  (`providers`: unknown-provider errors name the install, runtime resolution installs it first for a
+  home that uses it, models.dev never stands in), the env core kept profile-managed (`profile_env`), the
+  executable/argv subset env writers refuse on every home (`launch_env`), and the hosts core served by
+  host for any provider name (`hosts`: a route there is use; a request rejected there names the install);
+  `notice` adds a per-home sentence to every outcome (a credential source the plugin no longer reads).
+- **No new third-party-product plugins (June 2026).** Observability/metrics backends, vendor SaaS
+  connectors, analytics dashboards, paid-service tie-ins ship as standalone plugin repos
+  (`~/.hermes/plugins/` or pip entry point) promoted in Discord `#plugins-skills-and-skins`. Reason:
+  every absorbed product is our maintenance burden against a fast-moving core for a backend we don't
+  own. `kanban/`, `disk-cleanup/` are precedent, not an invitation (Langfuse already moved out to the
+  official catalog plugin). Closing such a
+  PR is a coupling decision, not a quality judgment.
+- Reference/docs-companion plugins (`example-dashboard`, `strike-freedom-cockpit`,
+  `plugin-llm-example`, `plugin-llm-async-example`) live in
+  [`hermes-example-plugins`](https://github.com/NousResearch/hermes-example-plugins), not here.
+
+## Plugin catalog (`plugin-catalog/`, Sep 2026)
+
+The ONLY discovery system for out-of-tree plugins. One YAML per entry, 40-hex SHA pin mandatory,
+human-merged via PR (`plugin-catalog/README.md` = admission policy, mirrored word for word in
+`website/docs/developer-guide/plugins/catalog-submission.md` with the submission guide; `plugin-catalog-ci.yml` clones
+each changed entry at its pin and runs `hermes plugins validate`). `removed.yaml` is the kill list —
+every install path (CLI, dashboard, TUI) refuses matches (repo URLs compared by canonical
+`host/owner/repo`, so `git@`/`ssh://`/`www.` spellings match); only the CLI has a loud
+`--allow-removed`, which is recorded on the install record and is the only thing that exempts an
+installed plugin from the same check at `update`, `enable` and load (`gate_manifest`). Catalog
+provenance lives on the installer-owned `.install-metadata.json` record (`catalog` block, sha =
+checked-out commit), NEVER in the tree: the in-tree `.hermes-catalog.json` is a convenience copy the
+Desktop reads for "Install here"; Python never trusts it (a repo can ship a forged one).
+Code: `hermes_cli/plugin_catalog.py` (loader, live refresh from
+`/docs/api/plugin-catalog.json` published by the docs build, in-tree fallback),
+`hermes_cli/plugins_cmd_catalog.py` (resolution, `.hermes-catalog.json` provenance sidecar,
+search/info/validate, re-pin on `update`, dashboard/TUI payloads). Never add a second name index:
+bare names resolve through the catalog or error.
+
+## Plugin kinds and their discovery systems
+
+| Kind | Where | Discovery | Notes |
+|---|---|---|---|
+| General | `plugins/<name>/`, `~/.hermes/plugins/`, `./.hermes/plugins/`, pip entry points | `PluginManager` (`hermes_cli/plugins.py`), later-wins | `register(ctx)` registers hooks (`pre_tool_call`, `post_tool_call`, `p
+| Memory provider | `plugins/memory/<name>/` | `plugins/memory/__init__.py`: bundled → `$HERMES_HOME/plugins/` → `./.hermes/plugins/` (opt-in `HERMES_ENABLE_PROJECT_PLUGINS`) → `hermes_agent.memory_providers` entry
+| Model provider | `plugins/model-providers/<name>/` | `providers/__init__.py._discover_providers()`, **lazy**, on first `get_provider_profile()`/`list_providers()`; bundled → `$HERMES_HOME/plugins/model-providers/` �
+| Context engine / image-gen / delegation / others | `plugins/context_engine/`, `plugins/image_gen/`, `plugins/delegation/`, ... | ABC + orchestrator + per-plugin directory | Plug into `agent/context_engine.py`, `agent/i
+| Platform adapters | `plugins/platforms/<name>/adapter.py` | gateway | Token-lock and scoped-secret rules in `gateway/AGENTS.md` (`irc` is canonical) |
+
+**Discovery timing pitfall:** `discover_plugins()` runs only as a side effect of importing
+`tools/schemas.py`. Code that reads plugin state without importing `tools/schemas.py` first must call
+`discover_plugins()` explicitly (idempotent). Hooks are invoked from `tools/calls.py` (pre/post
+tool) and `run_agent.py` (lifecycle). A non-forced `discover_plugins()` short-circuits on `_discovered`: every
+mid-run load path (install/enable/update on any surface, `reload-plugins` verb) runs
+`discover_plugins(force=True)`, and `PluginManager.on_plugin_loaded` fires from inside that sweep for the
+newly loaded plugins with an activation summary (`hermes_cli/plugins_activation.py`: handlers live now;
+tools/prompt next session; `deferred.mcp_servers` until `mcp.reload`). Never emit that event from an RPC. Auxiliary LLM calls (titling, compression, MoA, vision, ...)
+fire `pre_auxiliary_call`/`post_auxiliary_call` from `agent/auxiliary_hooks.py` (payload = the
+`*_api_request` shape + `aux_task`); they never fire the turn-scoped `pre/post_api_request` (#79733). When a plugin changes a default, add a migration guard keyed
+on an "existing config" signal (`_explicitly_configured`) so existing users keep the old default.
+
+**Lifecycle hooks fire under the owning profile's scope, and the caller binds it.**
+`on_session_start`/`on_session_end`/`sync_turn`/`shutdown` are invoked from the turn (bound) AND
+from eviction, shutdown, `tui_gateway` teardown and cron completion (bound by the caller via
+`_run_release_in_profile_scope`, `_session_profile_runtime_scope`, `_profile_cron_scope`). One
+process serves several profiles, so a provider never caches `hermes_home` from `initialize()` as
+"the" home — key state by the home it is handed per call (`hermes_home_key()`) — and never reads
+`os.environ` for credentials (`agent.secret_scope.get_secret`; a `check_fn` too). Background
+work starts via `agent.memory_provider.spawn_context_thread`, never a bare `threading.Thread`,
+or the worker runs with no scope and fails closed (or writes into the launch profile's tenant).
+Platform plugins never mutate `os.environ`: YAML goes to `PlatformConfig.extra` through
+`_shared.apply_yaml_bridge`, gates through `platform_gate_env` (`gateway/AGENTS.md`).
+
+## Plugin host boundary (`plugins.isolation: host`)
+
+`in_process` (default) imports user plugins into Hermes. `host` runs every non-bundled plugin in a
+
+#### PLUGIN_CTX
+        ``failure_deliver``. Under ``plugins.isolation: host`` this runs in the gateway, in the
+        calling hook's context."""
+        from cron.plugin_api import delivery_platforms
+        return delivery_platforms(job_id)
+
+    def on_unload(self, callback: Callable[[], None]) -> PluginRegistration:
+        """Register a cleanup callback for unload: runs in reverse acquisition order interleaved
+        with registration teardown; exceptions are logged, never propagated."""
+        if not callable(callback):
+            raise TypeError("on_unload callback must be callable")
+        handle = self._track("on_unload", getattr(callback, "__name__", "callback"), callback)
+        _facade().logger.debug("Plugin %s registered on_unload callback", self.manifest.name)
+        return handle
+
+    def spawn_task(self, coro, *, name: Optional[str] = None) -> asyncio.Task:
+        """Spawn a supervised asyncio task; unload/force reload cancels it. Needs a running loop."""
+        if not _facade().asyncio.iscoroutine(coro):
+            raise TypeError("spawn_task expects a coroutine")
+        loop = _facade().asyncio.get_running_loop()
+        task_name = name or f"plugin:{self.plugin_id}:task"
+        task = loop.create_task(coro, name=task_name)
+        handle = self._track("background_task", task_name, lambda: task.done() or task.cancel())
+        task.add_done_callback(lambda _t: handle.dispose())
+        _facade().logger.debug("Plugin %s spawned supervised task: %s", self.manifest.name, task_name)
+        return task
+
+    def register_approval_transport(self, name: str, present_fn: Callable) -> None:
+        """Register a human approval transport, inactive until ``security.approval.transport:
+        <name>`` selects it. It receives a redacted ``ApprovalRequest`` and returns only a
+        correlated decision; policy and persistence stay host-owned. ``present_fn`` may be async."""
+        from hermes_cli.approval_transport import RegisteredApprovalTransport
+        transports = self._manager._approval_transports
+        clean = str(name).strip().lower()
+        if clean == "builtin":
+            raise ValueError("approval transport name 'builtin' is reserved")
+        if not _facade().re.fullmatch(r"[a-z0-9][a-z0-9_-]{0,63}", clean):
+            raise ValueError("approval transport name must match [a-z0-9][a-z0-9_-]{0,63}")
+        if not callable(present_fn):
+            raise TypeError("approval transport present_fn must be callable")
+        if clean in transports:
+            owner = transports[clean].plugin_id
+            raise ValueError(f"approval transport {clean!r} is already registered by {owner!r}")
+        entry = RegisteredApprovalTransport(
+            name=clean, present=present_fn, plugin_id=self.plugin_id,
+            profile_home=str(_facade().get_hermes_home().resolve()),
+        )
+        _facade().logger.info("Plugin %s registered approval transport: %s", self.plugin_id, clean)
+        # Duplicate names are rejected above, so there is never a displaced previous entry to restore;
+        # tracking makes unload/force-reload remove this transport.
+        self._track_mapping_entry("approval_transport", clean, transports, entry, None)
+
+    @_serialized_replacement
+    def register_tool(
+        self, name: str, toolset: str, schema: dict, handler: Callable,
+        check_fn: Callable | None = None, requires_env: list | None = None, is_async: bool = False,
+        description: str = "", emoji: str = "", override: bool = False,
+        default_platforms: tuple[str, ...] | list[str] = (),
+    ) -> Optional[PluginRegistration]:
+        """Register a tool in the global registry and track it as plugin-provided. ``default_platforms``
+        names the platforms the tool's toolset is on for until the user saves a choice in ``hermes tools``
+        (empty: every platform, which keeps the whole toolset on everywhere — a toolset is scoped only when
+        every tool in it names platforms, to their union); a tool that only works on one platform should not
+        ride along elsewhere.
+        ``override=True``
+        replaces a same-named built-in (without it a name claimed by another toolset is rejected) and
+        needs operator opt-in via ``plugins.entries.<plugin_id>.allow_tool_override: true`` — otherwise
+        any enabled plugin could silently replace a privileged built-in like ``write_file`` (#23194)."""
+        if override and not self._tool_override_allowed(name):
+            raise _facade().PluginToolOverrideError(
+                f"Plugin {self.manifest.name!r} cannot override built-in tool {name!r}. Set "
+                f"plugins.entries.{self.plugin_id}.allow_tool_override: true "
+                f"in config.yaml to allow this plugin to replace built-in tools."
+            )
+        from tools.registry import registry
+        scope = self._manager.scope_key
+        previous = registry.snapshot_registration(name, scope=scope)
+        if previous is None and not override and registry.get_entry(name, scope=scope) is not None:
+            _facade().logger.warning("Plugin %s tried to shadow global tool %s without override=True",
+                                     self.manifest.name, name)
+            return None
+        registry.register(
+            name=name, toolset=toolset, schema=schema, handler=handler, check_fn=check_fn,
+            requires_env=requires_env, is_async=is_async, description=description, emoji=emoji,
+            override=override, scope=scope, default_platforms=default_platforms,
+        )
+        registered = registry.snapshot_registration(name, scope=scope)
+        handle = None
+        if registered is not None and registered is not previous and registered.handler is handler:
+            self._manager._plugin_tool_names.add(name)
+            handle = self._manager._track_scoped_registration(
+                self.manifest, "tool", name, registry, registered, previous,
+                finalize=lambda: self._manager._remove_tool_name_if_unowned(name),
+            )
+        _facade().logger.debug("Plugin %s registered tool: %s%s", self.manifest.name, name,
+                               " (override)" if override else "")
+        return handle
+
+    def call_mcp(
+        self, server: str, tool: str, arguments: Optional[dict[str, Any]] = None,
+        timeout: float = 30,
+    ) -> dict[str, Any]:
+    def register_cli_command(
+        self, name: str, help: str, setup_fn: Callable, handler_fn: Callable | None = None,
+        description: str = "",
+    ) -> PluginRegistration:
+        """Register a CLI subcommand (``hermes <name> ...``). *setup_fn* receives the argparse
+        subparser; *handler_fn* becomes ``set_defaults(func=...)``."""
+        entry = {
+            "name": name, "help": help, "description": description, "setup_fn": setup_fn,
+            "handler_fn": handler_fn, "plugin": self.manifest.name, "plugin_key": self.plugin_id,
+        }
+        return self._register_entry("cli_command", name, self._manager._cli_commands, entry,
+                                    "Plugin %s registered CLI command: %s", name)
+
+    @_serialized_replacement
+    def register_command(
+        self, name: str, handler: Callable, description: str = "", args_hint: str = "",
+        argument_mode: str | None = None, busy_policy: str | None = None,
+    ) -> Optional[PluginRegistration]:
+        """Register an in-session slash command (``/name``); handler ``fn(raw_args: str) -> str | None``
+        (sync or async), plus the session-context keywords it declares (``plugin_command_dispatch``). ``args_hint`` (e.g. ``"<file>"``) lets adapters like Discord surface an argument
+        field; without it the command registers parameterless there but still accepts trailing text.
+        ``busy_policy="dispatch"`` runs the command while the session's turn is running (the classic
+        CLI and messaging otherwise hold it until the turn ends), as built-in ``/btw`` does; the
+        handler must then return promptly and leave the running turn alone."""
+        clean = name.lower().strip().lstrip("/").replace(" ", "-")
+        if not clean:
+            _facade().logger.warning("Plugin '%s' tried to register a command with an empty name.", self.manifest.name)
+            return
+        with _facade().suppress(Exception):  # reject if it conflicts with a built-in command
+            from hermes_cli.commands import resolve_command, retired_command
+            if resolve_command(clean) is not None or retired_command(clean) is not None:
+                _facade().logger.warning("Plugin '%s' tried to register command '/%s' which conflicts "
+                                         "with a built-in command. Skipping.", self.manifest.name, clean)
+                return
+        hint = (args_hint or "").strip()
+        entry = {
+            "handler": handler, "description": description or "Plugin command",
+            "plugin": self.manifest.name, "plugin_key": self.plugin_id, "args_hint": hint,
+            "argument_mode": argument_mode if argument_mode in {"options", "text", "mixed"}
+            else ("text" if hint else None),
+            "busy_policy": "dispatch" if busy_policy == "dispatch" else None,
+        }
+        return self._register_entry("command", clean, self._manager._plugin_commands, entry,
+                                    "Plugin %s registered command: /%s", clean)
+
+    def dispatch_tool(self, tool_name: str, args: dict, **kwargs) -> str:
+        """Dispatch a tool call through the registry with the parent agent (when available)
+        resolved automatically; returns the handler's JSON string. ``kwargs`` forward to dispatch."""
+        from tools.registry import registry
+        # In gateway mode _cli_ref is None — tools degrade gracefully (no spinner, TERMINAL_CWD).
+        if "parent_agent" not in kwargs:
+            agent = getattr(self._manager._cli_ref, "agent", None)
+            if agent is not None:
+                kwargs["parent_agent"] = agent
+        return registry.dispatch(tool_name, args, scope=self._manager.scope_key, **kwargs)
+
+    @_serialized_replacement
+
+#### VALID_HOOKS
+7:and an ``__init__.py`` exposing ``register(ctx)``. Plugins register callbacks for ``VALID_HOOKS``
+114:VALID_HOOKS: set[str] = {
+115:    "pre_tool_call", "post_tool_call", "transform_terminal_output", "transform_tool_result",
+117:    "transform_llm_output", "pre_llm_call", "post_llm_call",
+120:    "on_stream_start", "on_stream_delta", "on_stream_end", "on_interim_message",
+124:    "pre_verify", "pre_api_request", "post_api_request", "api_request_error",
+129:    "pre_auxiliary_call", "post_auxiliary_call",
+137:    "transform_api_error_classification", "on_session_start", "on_session_end",
+138:    "on_session_finalize", "on_session_reset", "on_session_delete",
+140:    "on_session_open",
+142:    "on_skill_lifecycle", "subagent_start", "subagent_stop",
+146:    "pre_gateway_dispatch", "post_gateway_admission",  # post_*: fail-open consume, gateway/run_inbound_consumer.py
+154:    "pre_approval_request", "post_approval_response", "on_human_input_request", "on_human_input_resolved",
+159:    "on_session_prompt", "on_session_prompt_settled",
+165:    "on_room_member_activity",
+169:    "pre_transcription",
+188:    "on_kanban_worker_spawned", "on_kanban_worker_exited", "on_kanban_worker_stale_claim",
+189:    "on_kanban_task_updated", "on_kanban_dispatch_tick",
+206:    # contracts; no inert VALID_HOOKS surface is registered ahead of implementation.
+214:    "pre_command",
+215:    "post_compaction",  # once per committed compaction on every path; observer (hooks.md, #118382)
+218:    "post_curator_run",
+221:# Hooks whose directive the shell-hook response parser has no channel for. VALID_HOOKS doubles as
+1238:        if not manager.has_hook("pre_command"):
+1241:            "pre_command", surface=surface, command=command, alias_used=alias_used,
+1293:        "pre_tool_call", tool_name=tool_name, args=args if isinstance(args, dict) else {},
+1407:        "pre_verify", session_id=session_id, platform=platform, model=model, coding=coding,
+
+#### EXAMPLE_PLUGIN
+total 48
+drwxr-xr-x  2 root root  4096 Dec  7 10:23 .
+drwxr-xr-x 20 root root  4096 Dec  7 12:39 ..
+-rw-r--r--  1 root root  3303 Dec  7 10:23 README.md
+-rw-r--r--  1 root root 10703 Dec  7 10:23 __init__.py
+-rwxr-xr-x  1 root root 18513 Dec  7 10:23 disk_cleanup.py
+-rw-r--r--  1 root root   345 Dec  7 10:23 plugin.yaml
+name: disk-cleanup
+version: 2.0.0
+description: "Auto-track and clean up ephemeral files (test scripts, temp outputs, cron logs) created during Hermes sessions. Runs via plugin hooks — no agent action required."
+author: "@LVT382009 (original), NousResearch (plugin port)"
+provides_hooks:
+  - pre_tool_call
+  - post_tool_call
+  - on_session_end
+"""disk-cleanup plugin — auto-cleanup of ephemeral Hermes session files.
+
+``pre_tool_call`` + ``post_tool_call`` silently track test/temp paths CREATED by write_file/patch/terminal;
+``on_session_end`` runs :func:`disk_cleanup.quick` when any test file was tracked this turn;
+``/disk-cleanup`` exposes status / dry-run / quick / deep / track / forget.
+"""
+
+from __future__ import annotations
+
+import logging
+import os
+import re
+import shlex
+import threading
+import time
+from pathlib import Path
+from typing import Any, Callable, Dict, FrozenSet, List, Optional, Set, Tuple
+
+from hermes_constants import named_profile_home, named_profile_is_live
+
+from . import disk_cleanup as dg
+
+logger = logging.getLogger(__name__)
+
+
+# Test files newly tracked this turn, keyed by task_id (or session_id) so on_session_end can
+# decide whether to run cleanup. Locked: post_tool_call fires concurrently on parallel calls.
+_recent_test_tracks: dict[str, set[str]] = {}
+_lock = threading.Lock()
+
+
+def _extract_path_arg(args: dict[str, Any]) -> set[str]:
+    """write_file/patch: the single ``path`` arg."""
+    path = args.get("path")
+    return {path} if isinstance(path, str) and path else set()
+
+
+def _extract_paths_from_terminal(args: dict[str, Any]) -> set[str]:
+    """Candidate paths named in a terminal command; guess_category/is_safe_path filter later."""
+    paths: set[str] = set()
+    cmd = args.get("command") or ""
+    if isinstance(cmd, str) and cmd:
+        # Tokenise the command — catches `touch /tmp/hermes-x/test_foo.py`.
+        # ``posix`` follows the host so Windows backslash paths survive
+        # (``shlex.split(posix=True)`` would eat them as escapes).
+        # Non-posix mode keeps quote characters in tokens, so strip a fully
+        # wrapping pair (`"C:\file"` → `C:\file`) before matching.
+        try:
+            for tok in shlex.split(cmd, posix=os.name == "posix"):
+                if len(tok) >= 2 and tok[0] == tok[-1] and tok[0] in ("'", '"'):
+                    tok = tok[1:-1]
+                if tok.startswith(("/", "~")) or re.match(r"^[A-Za-z]:[\\/]", tok):
+                    paths.add(tok)
+        except ValueError:
+            pass
+    return paths
+
+
+_PATH_EXTRACTORS: dict[str, Callable[[dict[str, Any]], set[str]]] = {
+    "write_file": _extract_path_arg,
+    "patch": _extract_path_arg,
+    "terminal": _extract_paths_from_terminal}
+
+
+# (owner, tool_call_id) -> (snapshot time, argument paths absent before the call). Post tracks only
+# these, so pre-existing files and paths swapped in after the snapshot (another hook's modify) fail closed.
+_pre_call: dict[tuple[str, str], tuple[float, frozenset[str]]] = {}
+_PRE_CALL_TTL_S = 3600.0  # a call whose post hook never fires (blocked) must not leak its entry
+
+
+
+#### NATIVE_HANDLERS
+/home/container/.hermes/hermes-agent/gateway/platforms/msgraph_webhook.py:159:        self._wire_plugin_handlers(app)
+/home/container/.hermes/hermes-agent/gateway/platforms/base.py:2177:    def _wire_plugin_handlers(self, native: Any = None) -> None:
+/home/container/.hermes/hermes-agent/gateway/platforms/base.py:2178:        """Invoke plugin-registered native handler factories (``ctx.register_platform_handler``)
+/home/container/.hermes/hermes-agent/gateway/platforms/base.py:2217:        self._wire_plugin_handlers(self._plugin_handler_native)
+/home/container/.hermes/hermes-agent/gateway/platforms/api_server.py:3957:            self._wire_plugin_handlers(self._app)
+/home/container/.hermes/hermes-agent/gateway/platforms/webhook.py:308:        self._wire_plugin_handlers(None)
+/home/container/.hermes/hermes-agent/gateway/platforms/ADDING_A_PLATFORM.md:86:Plugin-registered native handlers (`ctx.register_platform_handler(<platform>, factory)`): call
+/home/container/.hermes/hermes-agent/gateway/platforms/ADDING_A_PLATFORM.md:87:`self._wire_plugin_handlers(native_client)` once in `connect()` before your own catch-all handlers. The base
+/home/container/.hermes/hermes-agent/hermes_cli/plugins.py:728:        adapter)`` at connect (see :meth:`PluginContext.register_platform_handler`)."""
+/home/container/.hermes/hermes-agent/hermes_cli/plugins_context.py:695:    def register_platform_handler(self, platform: str, factory: Callable) -> None:
+/home/container/.hermes/hermes-agent/hermes_cli/plugins_context.py:712:        """``register_platform_handler("telegram", factory)``. PTB dispatches only the FIRST matching
+/home/container/.hermes/hermes-agent/hermes_cli/plugins_context.py:715:        self.register_platform_handler("telegram", factory)
+/home/container/.hermes/hermes-agent/hermes_cli/plugin_isolation.py:45:    "register_platform_handler": "the handler factory receives the platform's native SDK client",
+/home/container/.hermes/hermes-agent/hermes_cli/plugins_activation.py:38:    ``callbacks`` (platforms with a ``register_platform_handler`` factory / Slack action ids), ``locales``
+/home/container/.hermes/hermes-agent/plugins/platforms/telegram/adapter.py:2724:    def _wire_plugin_handlers(self, native: Any = None) -> None:
+/home/container/.hermes/hermes-agent/plugins/platforms/telegram/adapter.py:2732:            super()._wire_plugin_handlers(native)  # first wire runs before core registers: nothing to hoist
+/home/container/.hermes/hermes-agent/plugins/platforms/telegram/adapter.py:2735:        super()._wire_plugin_handlers(native)
+/home/container/.hermes/hermes-agent/plugins/platforms/telegram/adapter.py:2838:                    self._wire_plugin_handlers(self._app)
+/home/container/.hermes/hermes-agent/plugins/platforms/telegram/adapter.py:2960:            self._wire_plugin_handlers(self._app)
+
+#### STARTUP_CTX
+/home/container/.hermes/hermes-agent/gateway/hooks.py:5:the pipeline.  Events: gateway:startup, session:start/end/reset, agent:start,
+/home/container/.hermes/hermes-agent/gateway/run_startup.py:1517:        """Room worker, heartbeat, gateway:startup hook, channel directory, /update notice."""
+/home/container/.hermes/hermes-agent/gateway/run_startup.py:1534:        await self.hooks.emit("gateway:startup", {"platforms": [p.value for p in self.adapters]})
+
+#### HOOKS_FILE
+/home/container/.hermes/hermes-agent/gateway/hooks.py
+"""Event hook system: fires handlers at gateway lifecycle points.
+
+Hooks live in ~/.hermes/hooks/<name>/ with HOOK.yaml (name, description, events) and
+handler.py (``def handle(event_type, context)``, sync or async); errors never block
+the pipeline.  Events: gateway:startup, session:start/end/reset, agent:start,
+agent:step (each tool-loop turn), agent:end, command:* (wildcard).  agent:* context:
+platform, user_id, chat_id, thread_id ("" outside a thread), chat_type
+("dm"|"group"|"forum"|""), session_id, message (500 chars); agent:end adds response,
+model, provider.  Forum follow-ups pass ``message_thread_id=int(thread_id)``.
+"""
+
+import asyncio
+import threading
+from pathlib import Path
+from typing import Any, Callable, Dict, List, Optional
+
+import hermes_yaml as yaml
+
+from hermes_cli.config import get_hermes_home
+from hermes_cli.plugin_isolation import import_user_code
+from hermes_constants import hermes_home_key
+
+
+HOOKS_DIR = get_hermes_home() / "hooks"
+_HOOKS_DIR_AT_IMPORT = HOOKS_DIR
+
+#### STRINGS
+/home/container/.hermes/hermes-agent/locales/en.yaml
+
+#### INTERIM
+/home/container/.hermes/hermes-agent/gateway/session_local_recovery.py:380:    from tui_gateway.tool_progress import _todo_state_from_db
+/home/container/.hermes/hermes-agent/gateway/session_busy_controls.py:83:    current = getattr(live, 'tool_progress_mode', None) or 'all'
+/home/container/.hermes/hermes-agent/gateway/session_busy_controls.py:85:        live.tool_progress_mode = current = (
+/home/container/.hermes/hermes-agent/gateway/session_tui_config.py:120:    from hermes_cli.focus_view import FOCUS_TOOL_PROGRESS_MODE, normalize_tool_progress_mode, resolve_focus_arg
+/home/container/.hermes/hermes-agent/gateway/session_tui_config.py:122:    configured = normalize_tool_progress_mode(display.get('tool_progress', 'all'))
+/home/container/.hermes/hermes-agent/gateway/session_tui_config.py:127:        return {'value': 'on' if current else 'off', 'tool_progress': configured}, ()
+/home/container/.hermes/hermes-agent/gateway/session_tui_config.py:128:    written = ('display.tool_progress', 'display.focus_view')
+/home/container/.hermes/hermes-agent/gateway/session_tui_config.py:130:        written += ('display.focus_saved_tool_progress',)
+/home/container/.hermes/hermes-agent/gateway/session_tui_config.py:131:        display['focus_saved_tool_progress'] = normalize_tool_progress_mode(
+/home/container/.hermes/hermes-agent/gateway/session_tui_config.py:132:            (current and display.get('focus_saved_tool_progress')) or configured)
+/home/container/.hermes/hermes-agent/gateway/session_tui_config.py:135:        effective = normalize_tool_progress_mode(display.get('focus_saved_tool_progress') or 'all')
+/home/container/.hermes/hermes-agent/gateway/session_tui_config.py:136:    display['tool_progress'], display['focus_view'] = effective, bool(target)
+/home/container/.hermes/hermes-agent/gateway/session_tui_config.py:137:    return {'value': 'on' if target else 'off', 'tool_progress': effective}, written
+/home/container/.hermes/hermes-agent/gateway/session_tui_config.py:213:    if key == 'focus' and ref.session_id and 'tool_progress' in result:
+/home/container/.hermes/hermes-agent/gateway/session_tui_config.py:215:        connection.authority.sessions[ref.session_id].tool_progress_mode = result['tool_progress']
+/home/container/.hermes/hermes-agent/gateway/stream_consumer.py:142:        # relay interim commentary (text streaming off, ``display.interim_assistant_messages`` on)
+/home/container/.hermes/hermes-agent/gateway/stream_consumer.py:220:        self._tool_progress_lines: list[str] = []
+/home/container/.hermes/hermes-agent/gateway/stream_consumer.py:221:        self._tool_progress_active: bool = False
+/home/container/.hermes/hermes-agent/gateway/stream_consumer.py:260:    def accepts_tool_progress(self) -> bool:
+/home/container/.hermes/hermes-agent/gateway/stream_consumer.py:264:    def on_tool_progress(self, line: str) -> None:
+/home/container/.hermes/hermes-agent/gateway/stream_consumer.py:271:        progress = _redact_for_egress("\n".join(self._tool_progress_lines))
+/home/container/.hermes/hermes-agent/gateway/stream_consumer.py:309:        if self._tool_progress_lines:  # real text overwrites the overlay
+/home/container/.hermes/hermes-agent/gateway/stream_consumer.py:310:            self._tool_progress_lines.clear()
+/home/container/.hermes/hermes-agent/gateway/stream_consumer.py:311:            self._tool_progress_active = False
+/home/container/.hermes/hermes-agent/gateway/stream_consumer.py:616:                    self._accumulated or (self._use_native_streaming and self._tool_progress_active)
+/home/container/.hermes/hermes-agent/gateway/stream_consumer.py:735:                    self._tool_progress_lines.append(item[1])
+/home/container/.hermes/hermes-agent/gateway/stream_consumer.py:736:                    self._tool_progress_active = True
+/home/container/.hermes/hermes-agent/gateway/stream_consumer.py:822:            should_edit = bool(self._accumulated) or self._tool_progress_active
+/home/container/.hermes/hermes-agent/gateway/stream_consumer.py:999:        # Lines stay in _tool_progress_lines for the next compose.
+/home/container/.hermes/hermes-agent/gateway/stream_consumer.py:1000:        self._tool_progress_active = False
+/home/container/.hermes/hermes-agent/gateway/session_execution.py:234:                ctx.user_config, platform_key, interim_enabled=ctx.interim_assistant_messages_enabled)
+/home/container/.hermes/hermes-agent/gateway/turn_context.py:30:    tool_progress_enabled: bool = False
+/home/container/.hermes/hermes-agent/gateway/turn_context.py:76:    # The chat's resolved display.interim_assistant_messages. Turn-shaped gates (scheduled heartbeat, hold_stream,
+/home/container/.hermes/hermes-agent/gateway/turn_context.py:78:    interim_assistant_messages_enabled: bool = False
+/home/container/.hermes/hermes-agent/gateway/run.py:3991:        tool_progress_enabled: Any = None
+/home/container/.hermes/hermes-agent/gateway/run.py:3996:        interim_assistant_messages_enabled: Any = None
+/home/container/.hermes/hermes-agent/gateway/platforms/api_server_openai_routes.py:979:                _stream_q.put_threadsafe(("__tool_progress__", {
+/home/container/.hermes/hermes-agent/gateway/platforms/api_server_openai_routes.py:987:                _stream_q.put_threadsafe(("__tool_progress__", {
+/home/container/.hermes/hermes-agent/gateway/platforms/api_server_openai_routes.py:990:            # tool_progress_callback deliberately NOT wired: it would duplicate the structured
+/home/container/.hermes/hermes-agent/gateway/platforms/api_server_openai_routes.py:1178:                if isinstance(delta, tuple) and len(delta) == 2 and delta[0] == "__tool_progress__":
+
+#### PER_USER_PROMPT
+/home/container/.hermes/hermes-agent/gateway/slash_commands_model.py:846:                raw_message=event.raw_message, channel_prompt=event.channel_prompt))
+/home/container/.hermes/hermes-agent/gateway/session_ingress.py:32:    'text', 'auto_skill', 'channel_prompt', 'channel_context', 'reply_expected',
+/home/container/.hermes/hermes-agent/gateway/session_envelope.py:28:_CONTEXT_FIELDS = ('auto_skill', 'channel_prompt', 'channel_context', 'reply_expected', 'reply_anchor_override',
+/home/container/.hermes/hermes-agent/gateway/session_envelope.py:167:    for name in ('channel_prompt', 'channel_context', 'reply_anchor_override'):
+/home/container/.hermes/hermes-agent/gateway/session_execution.py:171:            ephemeral_system_prompt=combined_ephemeral or None,
+/home/container/.hermes/hermes-agent/gateway/turn_context.py:52:    channel_prompt: Optional[str] = None
+/home/container/.hermes/hermes-agent/gateway/session_state.py:77:    # (channel_prompt, parent_chat_id) of the last non-internal turn; internal events reuse it
+/home/container/.hermes/hermes-agent/gateway/run.py:1167:def _uses_telegram_observed_group_context(channel_prompt: Optional[str]) -> bool:
+/home/container/.hermes/hermes-agent/gateway/run.py:1172:    return bool(channel_prompt and _TELEGRAM_OBSERVED_CONTEXT_PROMPT_MARKER in channel_prompt)
+/home/container/.hermes/hermes-agent/gateway/run.py:1237:    history: list[dict[str, Any]], *, channel_prompt: Optional[str] = None,
+/home/container/.hermes/hermes-agent/gateway/run.py:1251:    separate_observed_context = _uses_telegram_observed_group_context(channel_prompt)
+/home/container/.hermes/hermes-agent/gateway/run.py:2736:    """Ordered, de-duplicated ``channel_overrides`` lookup keys (matches ``resolve_channel_prompt``:
+/home/container/.hermes/hermes-agent/gateway/platforms/api_server_openai_routes.py:952:            ephemeral_system_prompt=system_prompt, session_id=session_id,
+/home/container/.hermes/hermes-agent/gateway/platforms/base.py:1728:def resolve_channel_prompt(config_extra: dict, channel_id: str, parent_id: str | None = None) -> str | None:
+/home/container/.hermes/hermes-agent/gateway/platforms/base.py:1729:    """Per-channel ephemeral prompt from ``config.extra["channel_prompts"]``: exact *channel_id*

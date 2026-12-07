@@ -1,0 +1,679 @@
+## launcher
+head: cannot open '' for reading: No such file or directory
+## ptb
+## adapter funcs
+386:class _PollingLifecycleAbort(RuntimeError):
+390:class _PollingStallError(RuntimeError):
+398:class TelegramAdapter(TelegramContactMixin, TelegramHeldInboundMixin, TelegramReplacementMixin, 
+447:    def _env_float_clamped(name: str, default: float, *, min_value: Optional[float] = None, max_
+464:    def _teardown_started(self) -> bool:
+469:    def message_len_fn(self):
+473:    def __init__(self, config: PlatformConfig):
+619:    def send_path_degraded(self) -> bool:
+625:    def _mark_connected(self) -> None:
+630:    def _mark_disconnected(self) -> None:
+634:    def _set_fatal_error(self, code: str, message: str, *, retryable: bool) -> None:
+648:    def _is_permanent_fatal(self) -> bool:
+654:    def _should_drop_delayed_delivery(self) -> bool:
+659:    def _notification_kwargs(self, metadata: Optional[dict[str, Any]]) -> dict[str, Any]:
+667:    def _normalize_chat_type(chat_type: Any, *, is_forum: bool) -> str:
+677:    def _gateway_chat_type(cls, chat: Any, *, is_forum: bool) -> str:
+682:    def _legacy_runner_auth_fn(self):
+698:    def _is_callback_user_authorized(
+736:    def _source_from_message_for_auth(self, message: Message):
+766:    def _source_from_reaction_for_auth(self, update):
+786:    def _telegram_auth_env_configured(self) -> bool:
+793:    def _should_pass_unauthorized_dm_for_pairing(self, source) -> bool:
+811:    def _is_user_authorized_from_message(self, message: Message) -> bool:
+866:    def _metadata_thread_id(cls, metadata: Optional[dict[str, Any]]) -> Optional[str]:
+871:    def _metadata_direct_messages_topic_id(cls, metadata: Optional[dict[str, Any]]) -> Optional[
+876:    def _metadata_reply_to_message_id(cls, metadata: Optional[dict[str, Any]]) -> Optional[int]:
+880:    def _dm_topic_fallback(metadata: Optional[dict[str, Any]]) -> bool:
+885:    def _is_private_dm_topic_send(cls, chat_id: str, thread_id: Optional[str], metadata: Optiona
+893:    def _dm_topic_missing_anchor_error() -> str:
+897:    def _reply_to_message_id_for_send(
+906:    def _thread_kwargs_for_send(
+943:    def _direct_topic_kwargs(cls, metadata: Optional[dict[str, Any]]) -> Optional[dict[str, Any]
+950:    def _thread_kwargs_for_draft(self, chat_id: str, metadata: Optional[dict[str, Any]]) -> dict
+959:    def _message_thread_id_for_send(cls, thread_id: Optional[str]) -> Optional[int]:
+965:    def _message_thread_id_for_typing(cls, thread_id: Optional[str]) -> Optional[int]:
+971:    def _is_thread_not_found_error(error: Exception) -> bool:
+974:    def _prune_stale_dm_topic_binding(self, chat_id: Any, thread_id: Any, *, metadata: Optional[
+1006:    def _is_bad_request_error(error: Exception) -> bool:
+1017:    def _should_retry_without_dm_topic_reply_anchor(cls, error: Exception, metadata: Optional[d
+1024:    def _is_reply_anchor_missing_error(error: Exception) -> bool:
+1028:    async def _send_with_dm_topic_reply_anchor_retry(
+1054:    def _fallback_ips(self) -> list[str]:
+1062:    def _looks_like_polling_conflict(error: Exception) -> bool:
+1070:    def _looks_like_auth_error(error: Exception) -> bool:
+1082:    def _looks_like_network_error(error: Exception) -> bool:
+1100:    def _exception_graph_matches(error: Exception, name_marker: str, *text_markers: str) -> boo
+1109:    def _looks_like_connect_timeout(cls, error: Exception) -> bool:
+1115:    def _looks_like_pool_timeout(error: Exception) -> bool:
+1125:    def _coerce_bool_extra(self, key: str, default: bool = False) -> bool:
+1138:    def _link_preview_kwargs(self) -> dict[str, Any]:
+1148:    def _content_fits_rich_limits(self, content: str) -> bool:
+1153:    def _bot_supports_rich(self) -> bool:
+1167:    def _has_telegram_desktop_details_math_crash_shape(self, content: str) -> bool:
+1174:    def _has_telegram_desktop_cjk_rich_garble_shape(self, content: str) -> bool:
+1183:    def _needs_rich_rendering(self, content: str) -> bool:
+1201:    def _rich_delivery_enabled(self) -> bool:
+1205:    def _rich_content_ok(self, content: str, *, check_size: bool = True) -> bool:
+1218:    def _rich_eligible(self, content: str) -> bool:
+1227:    def _should_attempt_rich(self, content: str, metadata: Optional[dict[str, Any]] = None) -> 
+1230:    def prefers_fresh_final_streaming(self, content: str, metadata: Optional[dict[str, Any]] = 
+1246:    def _rich_transport_available(self) -> bool:
+1250:    def streaming_overflow_limit(self) -> Optional[int]:
+1255:    def _rich_message_payload(self, content: str, *, skip_entity_detection: bool = False) -> di
+1264:    def _is_rich_capability_error(self, exc: Exception) -> bool:
+1276:    def _is_rich_fallback_error(self, exc: Exception) -> bool:
+1284:    def _chunk_reply_routing(
+1300:    def _compute_single_send_routing(
+1315:    def _is_timed_out(exc: Exception) -> bool:
+1323:    def _rich_transient_result(self, exc: Exception, what: str, *, retry_after: Any = None) -> 
+1330:    def _send_retry_is_final(self, result: SendResult) -> bool:
+1335:    async def _record_sent_text(chat_id: Any, message_id: Any, content: str) -> None:
+1349:    async def _try_send_rich(
+1390:    def _rich_payload_base(self, chat_id: str, content: str) -> dict[str, Any]:
+1396:    def _rich_rejected(self, exc: Exception, what: str, fallback: str) -> bool:
+1406:    async def _try_edit_rich(
+1429:    def _should_attempt_rich_draft(self, content: str) -> bool:
+1437:    async def _try_send_rich_draft(self, chat_id: str, draft_id: int, content: str, metadata: O
+1460:    async def _drain_polling_connections(self) -> None:
+1484:    async def _bounded_request_step(self, awaitable, failure_msg: str) -> bool:
+1493:    def _orphan_and_rebuild_polling_client(self, polling_req) -> None:
+1530:    def _fence_polling(self) -> None:
+1535:    def _begin_polling_generation(self) -> tuple[int, asyncio.Event]:
+1561:    def _record_polling_progress(self, generation: int) -> bool:
+1577:    def _observe_polling_request_result(self, request, generation, result):
+1592:    def _record_updates_received(self, result) -> None:
+1598:    def _instrument_polling_request(self, request):
+1623:    async def _start_polling_once(
+1661:    def _schedule_polling_progress_verifier(self, generation: int, progress: asyncio.Event) -> 
+1680:    def _get_general_request_drain_lock(self) -> asyncio.Lock:
+1686:    async def _drain_general_connections_after_pool_timeout(self) -> None:
+1705:    def _spawn_polling_recovery(self, loop, coro) -> None:
+1711:    def _recovery_in_flight(self) -> bool:
+1714:    def _schedule_polling_recovery(self, error: Exception, *, reason: str) -> None:
+1741:    async def _delete_webhook_best_effort(self, *, require_success: bool = False) -> bool:
+1764:    async def _await_cold_start_readiness(self, progress: asyncio.Event, strict_error_event: as
+1792:    async def _start_polling_resilient(self, *, drop_pending_updates: bool, error_callback, req
+1854:    async def _go_fatal_network(self, message: str, log_message: str, *log_args) -> None:
+1860:    async def _stop_updater_or_go_fatal(self, app, what: str, *, skip_read_receipt_cleanup: boo
+1888:    def _restart_polling_in_task(self, coro) -> None:
+1892:    async def _handle_polling_network_error(self, error: Exception) -> None:
+1964:    async def _polling_heartbeat_loop(self) -> None:
+2064:    def _check_ingress_dispatch_stall(self) -> None:
+2096:    async def _check_polling_stall(self) -> None:
+2125:    def _verifier_stale(self, generation: int, progress: asyncio.Event) -> bool:
+2132:    async def _verify_polling_after_reconnect(self, generation: Optional[int] = None, progress:
+2173:    def _disarm_ptb_retry_loop(self) -> None:
+2195:    async def _handle_polling_conflict(self, error: Exception) -> None:
+2287:    async def _handoff_polling_fatal_error(self) -> None:
+2297:    async def _create_dm_topic(
+2331:    async def create_handoff_thread(self, parent_chat_id: str, name: str) -> Optional[str]:
+2340:    async def ensure_dm_topic(self, chat_id: str, topic_name: str, force_create: bool = False) 
+2380:    async def rename_dm_topic(self, chat_id: int, thread_id: int, name: str) -> None:
+2391:    def _persist_dm_topic_thread_id(self, chat_id: int, topic_name: str, thread_id: int, replac
+2430:    async def _setup_dm_topics(self) -> None:
+2466:    async def _bot_identity_refresh_loop(self) -> None:
+2479:    def _start_post_connect_housekeeping(self) -> None:
+2486:    async def _register_command_menu(self) -> None:
+2518:    def _bot_commands(menu_commands) -> list:
+2524:    def _menu_fingerprint(menu_commands) -> str:
+2529:    async def _run_post_connect_housekeeping(self) -> None:
+2553:    async def _on_platform_update(self, update, context) -> None:
+2584:    def _source_for_platform_event_auth(self, update):
+2599:    def _normalize_platform_event(self, update) -> Optional[dict[str, Any]]:
+2609:    def _is_id_like(value: Any) -> bool:
+2612:    def _normalize_reaction_event(self, update) -> Optional[dict[str, Any]]:
+2643:    def _normalize_message_edited_event(self, update) -> Optional[dict[str, Any]]:
+2676:    def _accept_update(self) -> None:
+2683:    def _fail_update_preparation(self) -> None:
+2690:    async def handle_message(self, event: MessageEvent) -> None:
+2695:    def set_topic_transfer_fn(self, fn: Optional[TopicTransferFn]) -> None:
+2699:    def _register_handlers(self, app) -> None:
+2724:    def _wire_plugin_handlers(self, native: Any = None) -> None:
+2745:    async def _build_ptb_requests(self) -> tuple:
+2780:    async def _initialize_app_with_retries(self, builder) -> None:
+2843:    def _cold_boot_drop_pending(self, *, is_reconnect: bool) -> bool:
+2858:    async def _start_webhook_mode(self, webhook_url: str, *, is_reconnect: bool) -> None:
+2888:    async def _start_polling_mode(self, *, is_reconnect: bool) -> None:
+2917:    async def connect(self, *, is_reconnect: bool = False) -> bool:
+3015:    async def _set_status_indicator(self, online: bool) -> None:
+3021:    def _collect_live_tasks(candidates, current_task) -> list:
+3032:    def _clear_task_attrs_except(self, current_task, *attrs: str) -> None:
+3037:    async def _cancel_pending_delivery_tasks(self) -> None:
+3073:    async def _await_disconnect_step(self, awaitable, timeout: float, step: str) -> bool:
+3098:    def _restart_task_attr(self, attr: str, coro) -> None:
+3105:    async def _cancel_task_attr(self, attr: str, label: str) -> None:
+3113:    async def disconnect(self) -> None:
+3178:    def _should_thread_reply(self, reply_to: Optional[str], chunk_index: int) -> bool:
+3190:    def _telegram_error_types() -> tuple:
+3207:    async def _send_chunk_markdown_or_plain(self, chunk: str, send_kwargs: dict[str, Any]):
+3220:    async def _send_chunk_with_retries(
+3319:    async def _retrigger_typing(self, chat_id: str, metadata: Optional[dict[str, Any]]) -> None
+3358:    async def send(
+3384:    async def _send_text_locked(
+3423:    async def _send_chunks(
+3449:    def _with_partial_send(
+3467:    async def _resume_partial_send(
+3491:    async def send_or_update_status(
+3497:    async def _edit_text(self, chat_id: str, message_id: str, text: str, parse_mode: Any = None
+3505:    async def _edit_markdown_or_plain(self, chat_id: str, message_id: str, formatted: str, plai
+3518:    async def _after_legacy_edit(
+3527:    async def edit_message(
+3655:    def _truncate_stream_overflow_preview(self, content: str) -> str:
+3665:    async def _send_overflow_continuation(
+3708:    async def _edit_overflow_split(
+3714:    async def delete_message(self, chat_id: str, message_id: str) -> bool:
+3721:    def supports_draft_streaming(self, chat_type: Optional[str] = None, metadata: Optional[dict
+3728:    async def send_draft(self, chat_id: str, draft_id: int, content: str, metadata: Optional[di
+3733:    async def _send_message_with_thread_fallback(self, **kwargs):
+3755:    async def _send_control_message(
+3769:    async def _send_prompt(self, what: str, chat_id: str, metadata: Optional[dict[str, Any]], b
+3791:    def _rows_of_two(buttons: list) -> list:
+3795:    async def send_update_prompt(
+3817:    def _EA_HEADER(self) -> str:
+3824:    def _EA_REASON_LABEL(self) -> str:
+3828:    def _EA_SMART_DENY_LINE(self) -> str:
+3836:    def _ea_escape(self, text: str) -> str:
+3840:    def _EA_ACTION_LABELS(self) -> dict[str, str]:
+3844:    async def _send_exec_approval_prompt(self, prompt: ExecApprovalPrompt) -> SendResult:
+3863:    async def send_slash_confirm(
+3881:    async def send_clarify(
+3904:    def _provider_get_label():
+3912:    async def send_model_picker(
+3933:    async def send_choice_picker(
+3957:    async def _edit_result_text(self, query, result_text: str) -> None:
+3965:    async def _handle_choice_picker_callback(self, query, data: str, chat_id: str) -> None:
+3992:    def _provider_button(p: dict) -> InlineKeyboardButton:
+4000:    def _picker_nav_row(page: int, total_pages: int, prefix: str) -> list:
+4011:    def _picker_back_cancel_row() -> list:
+4014:    def _paged_keyboard(self, buttons: list, page_meta: dict, nav_prefix: str, tail_row: list, 
+4021:    def _build_provider_keyboard(self, providers: list, page: int = 0) -> tuple:
+4048:    def _build_model_keyboard(self, models: list, page: int, provider: Optional[dict] = None) -
+4057:    async def _picker_edit(self, query, text_md: str, keyboard, *, toast: Optional[str] = None)
+4066:    async def _picker_show_models(self, query, state: dict, page: int) -> None:
+4087:    def _provider_list_text(current_model: str, provider_label: str, page_info: str) -> str:
+4093:    async def _picker_show_providers(self, query, state: dict, page: int, get_label) -> None:
+4102:    async def _picker_selection(self, query, state: dict, raw_idx: str) -> Optional[tuple]:
+4119:    async def _picker_switch(self, query, chat_id: str, model_id: str, provider_slug: str, call
+4133:    async def _parse_page(query, raw: str) -> Optional[int]:
+4140:    async def _handle_model_picker_callback(self, query, data: str, chat_id: str) -> None:
+4218:    async def _notify_clarify_expired(self, query, user_display: str) -> None:
+## commands
+152:_BOT_COMMAND_DESCRIPTION_LIMIT = 256  # Telegram's ``BotCommand`` description cap
+582:        self._command_menu_fingerprint: str = ""  # language + menu payload last pushed via set_my_commands
+2489:        from telegram import BotCommandScopeAllPrivateChats, BotCommandScopeAllGroupChats, BotCommandScopeDefault
+2505:        for scope_cls in (BotCommandScopeDefault, BotCommandScopeAllPrivateChats, BotCommandScopeAllGroupChats):
+2508:                await self._bot.set_my_commands(bot_commands, scope=scope_cls())
+2509:                logger.info("[%s] set_my_commands OK for scope %s (%d cmds)", self.name, scope_name, len(bot_commands))
+2511:                logger.warning("[%s] set_my_commands FAILED for scope %s: %s", self.name, scope_name, scope_err)
+2519:        """``BotCommand`` rows; Telegram caps a description at 256 chars (longer locales get cut)."""
+2520:        from telegram import BotCommand
+2521:        return [BotCommand(name, str(desc or "")[:_BOT_COMMAND_DESCRIPTION_LIMIT]) for name, desc in menu_commands]
+5802:        Telegram resolves via BotCommandScopeChat)."""
+5811:                from telegram import BotCommandScopeChat
+5816:                await self._bot.set_my_commands(bot_commands, scope=BotCommandScopeChat(chat_id=chat_id))
+## auth
+/home/container/.hermes/hermes-agent/plugins/platforms/telegram/adapter.py:789:            "TELEGRAM_ALLOWED_USERS", "TELEGRAM_GROUP_ALLOWED_USERS", "TELEGRAM_G
+/home/container/.hermes/hermes-agent/plugins/platforms/telegram/adapter.py:790:            "TELEGRAM_ALLOW_ALL_USERS", "GATEWAY_ALLOWED_USERS", "GATEWAY_ALLOW_A
+/home/container/.hermes/hermes-agent/plugins/platforms/telegram/adapter.py:5824:    def _log_blocked_user(self, msg, *, level=logging.WARNING, what: str = "unau
+/home/container/.hermes/hermes-agent/plugins/platforms/telegram/adapter.py:5853:            self._log_blocked_user(msg)
+/home/container/.hermes/hermes-agent/plugins/platforms/telegram/adapter.py:5870:            self._log_blocked_user(msg)
+/home/container/.hermes/hermes-agent/plugins/platforms/telegram/adapter.py:5888:            self._log_blocked_user(msg)
+/home/container/.hermes/hermes-agent/plugins/platforms/telegram/adapter.py:6175:            self._log_blocked_user(msg, level=logging.INFO, what="media from una
+/home/container/.hermes/hermes-agent/plugins/platforms/telegram/adapter.py:6602:    _bridge_gate("allow_from", "TELEGRAM_ALLOWED_USERS", telegram_cfg.get("allow
+/home/container/.hermes/hermes-agent/plugins/platforms/telegram/adapter.py:6603:    _bridge_gate("group_allow_from", "TELEGRAM_GROUP_ALLOWED_USERS", telegram_cf
+/home/container/.hermes/hermes-agent/gateway/authz_mixin.py:32:# ``<PLATFORM>_ALLOWED_USERS`` / ``<PLATFORM>_ALLOW_ALL_USERS``, the group-chat allowlist env and
+/home/container/.hermes/hermes-agent/gateway/authz_mixin.py:34:# (``allowed_users_env`` / ``allow_all_env`` / ``group_allowed_chats_env`` /
+/home/container/.hermes/hermes-agent/gateway/authz_mixin.py:36:_GROUP_USER_ENV = {Platform.TELEGRAM: "TELEGRAM_GROUP_ALLOWED_USERS"}
+/home/container/.hermes/hermes-agent/gateway/authz_mixin.py:106:# Nostr npub -> hex (Buzz): ``BUZZ_ALLOWED_USERS`` accepts hex or ``npub1…`` but inbound pubke
+/home/container/.hermes/hermes-agent/gateway/authz_mixin.py:190:    # SimpleX: SIMPLEX_ALLOWED_USERS matches only the stable numeric contactId (user_id).
+/home/container/.hermes/hermes-agent/gateway/authz_mixin.py:195:        # Buzz (Nostr-based): BUZZ_ALLOWED_USERS accepts npub or hex, but inbound event pubkeys 
+/home/container/.hermes/hermes-agent/gateway/authz_mixin.py:668:        # WHATSAPP_ALLOWED_USERS while a construction-time snapshot would keep authorizing until
+/home/container/.hermes/hermes-agent/gateway/authz_mixin.py:695:                # Plugin platforms (e.g. Buzz) spell their env allowlist as ``extra.allowed_user
+/home/container/.hermes/hermes-agent/gateway/authz_mixin.py:699:                if authz_field(source.platform.value, "allowed_users_env", entry):
+/home/container/.hermes/hermes-agent/gateway/authz_mixin.py:701:                    # ``PlatformConfig.extra.allowed_users``. An absent/empty entry changes noth
+/home/container/.hermes/hermes-agent/gateway/authz_mixin.py:703:                    adapter_allow = extra.get("allowed_users")
+/home/container/.hermes/hermes-agent/gateway/authz_mixin.py:743:        # resolves owner bindings BEFORE delivering, so there is no local RELAY_ALLOWED_USERS. N
+/home/container/.hermes/hermes-agent/gateway/authz_mixin.py:787:        """TELEGRAM_GROUP_ALLOWED_USERS was once (mis)used as a chat-ID allowlist; "-"-prefixed
+/home/container/.hermes/hermes-agent/gateway/authz_mixin.py:795:                "TELEGRAM_GROUP_ALLOWED_USERS contains chat-ID-shaped values "
+/home/container/.hermes/hermes-agent/gateway/authz_mixin.py:904:        platform_allow_env = authz_field(source.platform.value, "allowed_users_env", entry) or "
+/home/container/.hermes/hermes-agent/gateway/authz_mixin.py:920:        global_allowlist = _auth_env("GATEWAY_ALLOWED_USERS")
+/home/container/.hermes/hermes-agent/gateway/authz_mixin.py:933:            # Telegram group traffic authorized by chat ID (TELEGRAM_GROUP_ALLOWED_USERS gates t
+/home/container/.hermes/hermes-agent/gateway/authz_mixin.py:942:        # TELEGRAM_GROUP_ALLOWED_USERS is group-scoped (no DM access); TELEGRAM_ALLOWED_USERS is
+/home/container/.hermes/hermes-agent/gateway/authz_mixin.py:962:        When an allowlist (``PLATFORM_ALLOWED_USERS``, ``PLATFORM_GROUP_ALLOWED_USERS`` /
+/home/container/.hermes/hermes-agent/gateway/authz_mixin.py:963:        ``PLATFORM_GROUP_ALLOWED_CHATS``, or ``GATEWAY_ALLOWED_USERS``) is configured, default t
+/home/container/.hermes/hermes-agent/gateway/authz_mixin.py:978:        allowlist_keys = ["GATEWAY_ALLOWED_USERS"]
+## prompt
+4:with memory and ephemeral prompts.
+37:# Default read deadline for context files (SOUL.md, AGENTS.md, .cursorrules,
+45:def _get_context_file_read_timeout() -> float:
+53:def _read_text_with_timeout(
+84:def _scan_context_content(content: str, filename: str, *, user_authored: bool = False) -> str:
+85:    """Scan a context file (AGENTS.md, .cursorrules, SOUL.md) for injection; matches are BLOCKED.
+90:    *user_authored* (SOUL.md in the user's own HERMES_HOME): a hit is WARNED and the file still loads.
+91:    SOUL.md sits in the same trust class as config.yaml — file-tool writes to it go through the
+96:    a SOUL.md owned by a profile distribution (``hermes profile install <git-url>`` copies it in unscanned;
+113:def _find_git_root(start: Path) -> Optional[Path]:
+120:def _exists_or_denied(path: Path) -> bool:
+127:def _is_file_or_denied(path: Path) -> bool:
+134:def _is_dir_or_denied(path: Path) -> bool:
+141:def _find_hermes_md(cwd: Path) -> Optional[Path]:
+153:def _strip_yaml_frontmatter(content: str) -> str:
+174:    # Names Hermes Agent without restating identity: SOUL.md line 1 already says who you are, while a custom
+195:def build_memory_guidance(
+519:def execution_guidance_text(valid_tool_names=None) -> str:
+578:def format_steer_marker(steer_text: str) -> str:
+586:def steer_user_row(steer_text: str) -> dict[str, Any]:
+615:def hud_surface_note(valid_tool_names: set[str] | None = None,
+768:def _plugin_backend_attr(backend: str, attr: str, default=None):
+777:def _plugin_backend_is_remote(backend: str) -> bool:
+783:def _windows_marketing_version() -> str:
+817:def _tenv_read(name: str, default: str = "") -> str:
+839:def _run_backend_probe(env_type: str, terminal_tool) -> str:
+874:def _format_backend_probe(output: str) -> str:
+882:def _probe_remote_backend(env_type: str) -> str | None:
+907:def _clear_backend_probe_cache() -> None:
+912:def _local_host_hints() -> list[str]:
+944:def bot_screen_note(running: bool, display: str | None, holder: str) -> str:
+967:def _bot_screen_hint() -> str:
+980:def _remote_backend_hint(backend: str) -> str:
+1004:def _config_readonly(what: str) -> dict:
+1014:def _embedder_environment_hint() -> str:
+1021:def build_environment_hints() -> str:
+1050:def _dynamic_context_file_max_chars(context_length: Optional[int]) -> int:
+1058:def _get_context_file_max_chars(context_length: Optional[int] = None) -> int:
+1071:def drain_truncation_warnings() -> list:
+1093:def _skills_prompt_snapshot_path() -> Path:
+## gateway
+AGENTS.md
+__init__.py
+__pycache__
+active_lease_io.py
+agent_cache_pressure.py
+approval_actor.py
+assets
+authz_mixin.py
+bot_loop_guard.py
+bot_peer_notices.py
+bridged_env.py
+cgroup_cleanup.py
+channel_directory.py
+chat_mute.py
+code_skew.py
+config.py
+config_env.py
+config_loader.py
+control_dispatch.py
+control_resolve.py
+control_socket.py
+cron_fire.py
+cron_store_notices.py
+cwd_placeholder.py
+dead_targets.py
+delivery.py
+delivery_ledger.py
+disk_status.py
+display_config.py
+drain_control.py
+handoff_target.py
+hooks.py
+host_attach.py
+host_rendezvous.py
+host_topology.py
+hosted_room_attachments.py
+hosted_room_authority_history.py
+hosted_room_context.py
+hosted_room_discussion.py
+hosted_room_driver.py
+hosted_room_execution_policy.py
+hosted_room_lead.py
+hosted_room_links.py
+hosted_room_peer.py
+hosted_room_policy_checkpoint.py
+hosted_room_replicas.py
+hosted_room_router.py
+hosted_room_task_input.py
+hosted_room_work_lineage.py
+hosted_room_work_records.py
+hosted_room_work_storage.py
+hosted_rooms.py
+hosted_rooms_common.py
+hosted_rooms_gateway_import.py
+hosted_rooms_legacy_import.py
+inbound_reply_context.py
+kanban_watchers.py
+kanban_watchers_common.py
+kanban_watchers_dispatcher.py
+kanban_watchers_notifier.py
+lifecycle_ledger.py
+local_desktop_ui.py
+local_viewer_events.py
+media_fetch.py
+media_policy.py
+media_repair.py
+memory_status.py
+message_timestamps.py
+mirror.py
+nous_grant_notice.py
+outbound
+owner_identity.py
+pairing.py
+parked_route_refusal.py
+platform_activation.py
+platform_env.py
+platform_registry.py
+platforms
+plugin_cards.py
+plugin_command_choice.py
+plugin_keyless_inject.py
+plugin_messages.py
+profile_routing.py
+readiness.py
+relay
+response_filters.py
+restart.py
+restart_ack.py
+restart_loop_guard.py
+restart_notice.py
+restart_watcher_env.py
+restart_when_idle.py
+rich_sent_store.py
+run.py
+run_active_work_verb.py
+run_adapters.py
+run_adapters_recovery.py
+run_agent_cache.py
+run_api.py
+run_auto_resume.py
+run_background.py
+run_bootstrap.py
+run_busy.py
+run_common.py
+run_compression_hold.py
+run_config_loaders.py
+run_delivery_queue_watch.py
+run_goals.py
+run_heartbeat_acceptance.py
+run_heartbeat_restore.py
+run_housekeeping_disk.py
+run_idle_exit.py
+run_idle_gates.py
+run_inbound.py
+run_inbound_consumer.py
+run_inbound_hooks.py
+run_inbound_media.py
+run_inbound_moa.py
+run_inbound_reaped.py
+run_inbound_transcription.py
+run_inbound_unauthorized.py
+run_loop_acceptance.py
+run_media_append.py
+run_notifications.py
+run_notifications_ownership.py
+run_notifications_restart.py
+run_notifications_update.py
+run_platform_reconcile.py
+run_plugin_injection.py
+run_plugin_rewire.py
+run_profile_home.py
+run_profile_reconcile.py
+run_profile_scope.py
+run_restored_delivery.py
+run_resume_evidence.py
+run_runtime.py
+run_runtime_init.py
+run_runtime_listener.py
+run_shutdown.py
+run_shutdown_home_notice.py
+run_shutdown_session_end.py
+run_startup.py
+run_startup_liveness.py
+run_status_filter.py
+run_topics.py
+run_turn.py
+run_turn_bubble_cleanup.py
+run_turn_context_overflow.py
+run_turn_final_reconcile.py
+run_turn_followup_ack.py
+run_turn_hygiene.py
+run_turn_persistence.py
+run_turn_prepare.py
+run_turn_progress.py
+run_turn_runner.py
+run_turn_runner_approval_settle.py
+run_turn_runner_approval_text.py
+run_turn_runner_approval_transport.py
+run_turn_runner_clarify_delivery.py
+run_turn_setup_guard.py
+run_voice.py
+run_watchers.py
+run_watchers_idle.py
+runtime_bootstrap.py
+runtime_bootstrap_windows.py
+runtime_contract.py
+runtime_downgrade_exit.py
+runtime_footer.py
+runtime_ownership.py
+scale_to_zero.py
+session.py
+session_a2a.py
+session_acp_lifecycle.py
+session_active_list.py
+session_ancillary.py
+session_api.py
+session_api_media.py
+session_api_turn.py
+session_authorities.py
+session_authority.py
+session_automation.py
+session_bot.py
+session_bot_cancel.py
+session_bot_mailbox.py
+session_bot_outcome.py
+session_bot_state.py
+session_busy_controls.py
+session_clarify_batch.py
+session_clarify_lock.py
+session_cli_turn.py
+session_client.py
+session_cold_review.py
+session_command_sink.py
+session_commands.py
+session_complete_path.py
+session_completion_notes.py
+session_config.py
+session_connections.py
+session_context.py
+session_context_refs.py
+session_contract.py
+session_control_actions.py
+session_controls.py
+session_cron.py
+session_cron_commands.py
+session_db_recovery.py
+session_deferred_pick.py
+session_detached.py
+session_discovery.py
+session_display.py
+session_dm_threads.py
+session_envelope.py
+session_events.py
+session_execution.py
+session_finite.py
+session_group_controls.py
+session_group_peers.py
+session_handoff.py
+session_history_mount.py
+session_hosted_attachments.py
+session_hosted_controls.py
+session_hosted_member_homes.py
+session_hosted_members.py
+session_hosted_rpc.py
+session_hosted_service.py
+session_hosted_transport.py
+session_identity.py
+session_images.py
+session_inbox.py
+session_info_reads.py
+session_info_route.py
+session_ingress.py
+session_ingress_burst.py
+session_ingress_context.py
+session_ingress_live_turn.py
+session_ingress_media.py
+session_kanban.py
+session_lifecycle.py
+session_listing.py
+session_live_listing.py
+session_llm_oneshot.py
+session_local.py
+session_local_adoption.py
+session_local_close.py
+session_local_editor.py
+session_local_inventory.py
+session_local_mcp.py
+session_local_migration.py
+session_local_recovery.py
+session_local_route.py
+session_local_startup.py
+session_local_title.py
+session_managed_worker.py
+session_managed_worker_log.py
+session_messaging_picks.py
+session_moa_turn.py
+session_mutation_compress.py
+session_mutation_model.py
+session_mutation_policy.py
+session_mutations.py
+session_native_recovery_routes.py
+session_onboarding.py
+session_open.py
+session_operator.py
+session_pending_controls.py
+session_persistence.py
+session_picker_fields.py
+session_plugin_rpc.py
+session_policy.py
+session_policy_credentials.py
+session_policy_refresh.py
+session_presence.py
+session_producer_lifecycle.py
+session_prompt_hooks.py
+session_prompt_pin.py
+session_prune.py
+session_queued_controls.py
+session_reactions.py
+session_readiness.py
+session_recovery.py
+session_refine.py
+session_results.py
+session_retirement.py
+session_retry_admission.py
+session_route_identity.py
+session_route_recovery.py
+session_runtime_workers.py
+session_secret_prompt.py
+session_server_requests.py
+session_setting_commands.py
+session_settlement_recovery.py
+session_shell.py
+session_skin.py
+session_stall.py
+session_state.py
+session_stored_reads.py
+session_sudo_prompt.py
+session_surface.py
+session_teammate_waits.py
+session_terminal_cwd.py
+session_tool_events.py
+session_transcript.py
+session_transcript_rows.py
+session_transcript_subagent.py
+session_tui_config.py
+session_tui_ops.py
+session_tui_reads.py
+session_tui_side.py
+session_unattended_unknown.py
+session_usage.py
+session_vault_code_card.py
+session_vault_prompt.py
+session_viewer_automation.py
+session_viewer_close.py
+session_worker.py
+session_worker_child.py
+session_worker_construct.py
+session_worker_delegation.py
+session_worker_reservation.py
+session_worker_spawn.py
+shutdown_flush.py
+shutdown_forensics.py
+shutdown_watchdog.py
+slash_access.py
+slash_commands.py
+slash_commands_branch_thread.py
+slash_commands_goals.py
+slash_commands_login.py
+slash_commands_model.py
+slash_commands_session.py
+slash_commands_status.py
+status.py
+status_inline_source.py
+status_lock_dir.py
+status_phrases.py
+status_pid_records.py
+status_report
+status_scoped_locks.py
+status_served.py
+sticker_cache.py
+stop_processes.py
+stream_consumer.py
+stream_consumer_ceiling.py
+stream_consumer_directives.py
+stream_consumer_fallback.py
+stream_consumer_fences.py
+stream_consumer_redact.py
+stream_consumer_think.py
+stream_consumer_transport.py
+stream_dispatch.py
+stream_events.py
+streaming_tts_consumer.py
+stuck_loop_counts.py
+systemd_notify.py
+systemd_scope.py
+systemd_stop_mark.py
+turn_context.py
+turn_executor.py
+turn_lease.py
+turn_thread_reset.py
+wake.py
+warning_notifications.py
+webapp_listener.py
+webhook_targets.py
+whatsapp_identity.py
+windows_proactor_accept.py
+607:# names the slash command the chat user can run; raw provider text stays in the gateway log.
+869:    """Rewrite slash-command mentions to Telegram-valid names (lowercase/digits/underscore); no-op elsewhere."""
+2031:from gateway.slash_commands import GatewaySlashCommandsMixin
+2117:# _agent_cache (_evict_cached_agent); approval/slash-confirm (_clear_session_boundary_security_state).
+3538:    # entry here); all other rejected commands get the generic text in _dispatch_busy_slash_command.
+3539:    # Values are catalog keys; ``run_busy._dispatch_busy_slash_command`` resolves them with ``t()``.
+## react
+766:    def _source_from_reaction_for_auth(self, update):
+767:        """SessionSource for a ``message_reaction`` update's actor (``user`` or ``actor_chat``).
+770:        mr = getattr(update, "message_reaction", None)
+772:            raise ValueError("gateway_platform_event source extraction requires a message_reaction update")
+780:            raise ValueError("gateway_platform_event reaction requires actor, chat, and message identities")
+2585:        """Route a supported update to its event-specific auth-source extractor (reactor / editor);
+2588:        if getattr(update, "message_reaction", None) is not None:
+2589:            return self._source_from_reaction_for_auth(update)
+2602:        if getattr(update, "message_reaction", None) is not None:
+2603:            return self._normalize_reaction_event(update)
+2612:    def _normalize_reaction_event(self, update) -> Optional[dict[str, Any]]:
+2613:        """``message_reaction`` → ``reaction`` event: emojis (unicode), custom_emoji_ids, chat_id,
+2614:        message_id, thread_id (always None — reactions carry none)."""
+2615:        mr = getattr(update, "message_reaction", None)
+2619:        new_reaction = getattr(mr, "new_reaction", None) or []

@@ -1,0 +1,486 @@
+## python: /tmp/prooted-5006-CIBAma
+-bash: /tmp/prooted-5006-CIBAma: No such file or directory
+-bash: /tmp/prooted-5006-CIBAma: No such file or directory
+## version
+a6d60eda2a fix(sessions): re-statement display covers JSON parts, carriers merged into it, /steer rows and exact prompt text
+-bash: hermes: command not found
+## config.yaml (lines w/o secrets)
+6:
+10:_config_version: 56
+11:
+20:database:
+21:  journal_mode: "wal"  # Supported values: "wal", "delete"
+34:
+47:runtime:
+48:  nofile_soft_limit: 4096
+49:  malloc_arena_max: 4
+50:
+63:attachments:
+64:  storage: "hermes-home"
+65:
+69:plugins:
+73:  clone_timeout_seconds: 300
+74:
+78:model:
+81:  default: "iadolah-default"
+82:
+113:  provider: "custom"
+114:
+117:  base_url: "http://127.0.0.1:58055/v1"
+118:
+129:
+137:
+158:
+226:
+227:
+280:
+315:
+335:
+369:
+381:
+401:
+410:
+419:  api_mode: chat_completions
+420:kanban:
+421:  review_dispatch: true
+422:
+428:
+436:cron:
+437:  catch_up_missed: true  # False skips past-grace recurring misses after planned downtime.
+438:
+439:terminal:
+440:  backend: "local"
+441:  cwd: "."  # For local backend: "." = current directory. Ignored for remote backends unless a backend documents otherwise.
+444:  timeout: 180
+449:  home_mode: "auto"
+450:  docker_mount_cwd_to_workspace: false  # SECURITY: off by default. Opt in to mount the launch cwd into Docker /workspace.
+451:  lifetime_seconds: 300
+454:  process_wait_auto_notify: true
+465:  client_env_pass=***
+468:
+483:
+513:
+526:
+538:
+552:
+557:  container_cpu: 1              # CPU cores
+558:  container_memory: 5120        # Memory in MB (5120 = 5GB)
+559:  container_disk: 51200         # Disk in MB (51200 = 50GB)
+560:  container_persistent: true    # Persist filesystem across sessions (false = ephemeral)
+561:
+593:
+612:
+627:
+631:browser:
+634:  inactivity_timeout: 120
+635:
+643:
+649:
+658:tool_loop_guardrails:
+659:  warnings_enabled: true
+660:  hard_stop_enabled: false
+661:  non_interactive_hard_stop_enabled: true
+662:  warn_after:
+663:    exact_failure: 2
+664:    same_tool_failure: 3
+665:    idempotent_no_progress: 2
+666:  hard_stop_after:
+667:    exact_failure: 5
+668:    same_tool_failure: 8
+669:    idempotent_no_progress: 5
+670:
+689:compression:
+692:  enabled: true
+693:
+711:  checkpoint_required: false
+712:
+723:  progress_notices: false
+724:
+729:  threshold: 0.50
+730:
+740:
+746:
+749:  codex_gpt55_autoraise: true
+750:
+755:  target_ratio: 0.20
+756:
+760:  protect_last_n: 20
+761:
+769:  min_tail_user_messages: 1
+770:
+775:  max_attempts: 3
+776:
+783:  codex_app_server_auto: native
+784:
+792:  codex_responses_native: false
+793:
+800:  codex_responses_compact_threshold:
+801:
+812:  protect_first_n: 3
+813:
+822:  idle_compact_after_seconds: 0
+823:
+835:  hygiene_max_turn_hold_seconds: 10
+836:
+852:
+856:  proactive_prune_min_result_chars: 8000
+857:
+## display/streaming/reasoning
+120:  # prefers streaming for every turn — subagents included — for liveness
+121:  # health-checking. Set false to force non-streaming requests for the whole
+123:  # self-hosted OpenAI-compatible servers whose streaming tool-call path is
+124:  # broken (e.g. vLLM with --tool-call-parser qwen3_xml + a reasoning parser
+126:  # #72901). Orthogonal to display.streaming, which controls token rendering
+128:  # streaming: true
+166:  #   rejects them — e.g. an upstream that returns "502 Upstream access
+195:  # request as a new conversation and replay the whole history upstream.
+282:# Use this for per-provider request timeouts, non-stream stale timeouts,
+287:# completions (streaming and non-streaming) the configured value is also
+290:# ``stale_timeout_seconds`` controls the non-streaming stale-call detector and
+294:# implicit non-stream stale detector is auto-disabled for local endpoints
+314:#         stale_timeout_seconds: 1800  # Longer non-stream stale timeout for slow large-context turns
+393:# (the current branch's upstream, else the remote's default branch) so it
+825:  # arriving user turn is held while a still-streaming hygiene summary
+955:#     reasoning_effort: ""   # Per-task thinking level: none, minimal, low, medium,
+961:#                            # side-task latency/cost on reasoning models.
+967:#     reasoning_effort: "low"
+992:#                           # reasoning controls:
+1018:#     # no_progress_timeout: 60   # Codex/Responses-only: seconds a stream may go without a
+1023:#                                 # progressing reasoning/summary stream is not affected.
+1206:# Disabled by default — enable to try the streaming UX on Telegram/Discord/Slack.
+1208:streaming:
+1213:  # cursor: " ▉"              # cursor shown during streaming
+1284:  #                                         # wait even while tokens stream
+1380:  #   reasoning_effort:
+1383:  reasoning_effort: "medium"
+1385:  # Per-model reasoning effort overrides (optional dict)
+1388:  # Value: reasoning effort level (same options as reasoning_effort, dict form included)
+1389:  # Override the global reasoning_effort for that specific model.
+1391:  # reasoning_overrides:
+1417:  # The active selection is stored in display.personality (never here, and
+1565:#       rich_drafts: false            # Experimental rich draft previews during Telegram DM streaming; default false because Telegram Desktop/macOS can visually overlay draft frames
+1596:#       # opt-in works even though Slack text tool_progress defaults to off.
+1792:#     optimize_streaming_latency: 0  # 0-2, trades quality for lower latency
+1899:#                      #       streams its own mic via the wake.feed RPC.
+1901:#                      # client: always desktop-streamed PCM (detection stays
+1929:# The session ID is displayed in the welcome banner for easy reference.
+1978:  #         reasoning_effort: "high"
+2013:display:
+## interim/tool progress in code
+/home/container/.hermes/hermes-agent/gateway/slash_commands_model.py:45:# /reasoning display-toggle arguments -> show_reasoning value.
+/home/container/.hermes/hermes-agent/gateway/slash_commands_model.py:951:            self._show_reasoning = show
+/home/container/.hermes/hermes-agent/gateway/slash_commands_model.py:953:                live.show_reasoning = show  # what this local session's viewers stream (config.ge
+/home/container/.hermes/hermes-agent/gateway/slash_commands_model.py:954:            self._save_gateway_config_key(f"display.platforms.{platform_key}.show_reasoning", sho
+/home/container/.hermes/hermes-agent/gateway/slash_commands_model.py:1013:        self._show_reasoning = self._load_show_reasoning()
+/home/container/.hermes/hermes-agent/gateway/slash_commands_model.py:1016:            self._show_reasoning = getattr(_live, "show_reasoning", None) is True
+/home/container/.hermes/hermes-agent/gateway/slash_commands_model.py:1049:        display_state = t("gateway.reasoning.display_on") if self._show_reasoning else t("gatewa
+/home/container/.hermes/hermes-agent/gateway/relay/adapter.py:663:        (commentary, tail flush, lifecycle acks) never seal.
+/home/container/.hermes/hermes-agent/gateway/relay/adapter.py:1300:        # Consumer-declared interim send (commentary, tail flush): NOT the turn-final,
+/home/container/.hermes/hermes-agent/gateway/session_local_recovery.py:380:    from tui_gateway.tool_progress import _todo_state_from_db
+/home/container/.hermes/hermes-agent/gateway/stream_dispatch.py:15:    Commentary, GatewayNotice, LongToolHint, MessageChunk, MessageStop, StreamEvent, ToolCallChunk,
+/home/container/.hermes/hermes-agent/gateway/stream_dispatch.py:61:        if isinstance(event, (MessageChunk, MessageStop, Commentary)):
+/home/container/.hermes/hermes-agent/gateway/session_busy_controls.py:39:    if params.get('key') == 'show_reasoning' and not set(params) - allowed and ref.session_id:
+/home/container/.hermes/hermes-agent/gateway/session_busy_controls.py:40:        return show_reasoning_config(connection, ref, params, write)
+/home/container/.hermes/hermes-agent/gateway/session_busy_controls.py:83:    current = getattr(live, 'tool_progress_mode', None) or 'all'
+/home/container/.hermes/hermes-agent/gateway/session_busy_controls.py:85:        live.tool_progress_mode = current = (
+/home/container/.hermes/hermes-agent/gateway/session_busy_controls.py:90:def show_reasoning_config(connection, ref, params, write):
+/home/container/.hermes/hermes-agent/gateway/session_busy_controls.py:101:        live.show_reasoning = _YOLO_WORDS[word]
+/home/container/.hermes/hermes-agent/gateway/session_busy_controls.py:102:    shown = getattr(live, 'show_reasoning', None)
+/home/container/.hermes/hermes-agent/gateway/session_busy_controls.py:108:    return {'key': 'show_reasoning', 'value': '1' if shown is True else '0', 'scope': 'session'}
+/home/container/.hermes/hermes-agent/gateway/session_tui_config.py:5:scope) with main's per-key semantics. The session controls (busy/verbose/yolo/show_reasoning/
+/home/container/.hermes/hermes-agent/gateway/session_tui_config.py:17:_SESSION_CONTROL_KEYS = frozenset({'busy', 'verbose', 'yolo', 'show_reasoning', 'service_tier', 'mod
+/home/container/.hermes/hermes-agent/gateway/session_tui_config.py:120:    from hermes_cli.focus_view import FOCUS_TOOL_PROGRESS_MODE, normalize_tool_progress_mode, resol
+/home/container/.hermes/hermes-agent/gateway/session_tui_config.py:122:    configured = normalize_tool_progress_mode(display.get('tool_progress', 'all'))
+/home/container/.hermes/hermes-agent/gateway/session_tui_config.py:127:        return {'value': 'on' if current else 'off', 'tool_progress': configured}, ()
+/home/container/.hermes/hermes-agent/gateway/session_tui_config.py:128:    written = ('display.tool_progress', 'display.focus_view')
+/home/container/.hermes/hermes-agent/gateway/session_tui_config.py:130:        written += ('display.focus_saved_tool_progress',)
+/home/container/.hermes/hermes-agent/gateway/session_tui_config.py:131:        display['focus_saved_tool_progress'] = normalize_tool_progress_mode(
+/home/container/.hermes/hermes-agent/gateway/session_tui_config.py:132:            (current and display.get('focus_saved_tool_progress')) or configured)
+/home/container/.hermes/hermes-agent/gateway/session_tui_config.py:133:        effective = FOCUS_TOOL_PROGRESS_MODE
+/home/container/.hermes/hermes-agent/gateway/session_tui_config.py:135:        effective = normalize_tool_progress_mode(display.get('focus_saved_tool_progress') or 'all')
+/home/container/.hermes/hermes-agent/gateway/session_tui_config.py:136:    display['tool_progress'], display['focus_view'] = effective, bool(target)
+/home/container/.hermes/hermes-agent/gateway/session_tui_config.py:137:    return {'value': 'on' if target else 'off', 'tool_progress': effective}, written
+/home/container/.hermes/hermes-agent/gateway/session_tui_config.py:213:    if key == 'focus' and ref.session_id and 'tool_progress' in result:
+/home/container/.hermes/hermes-agent/gateway/session_tui_config.py:215:        connection.authority.sessions[ref.session_id].tool_progress_mode = result['tool_progress']
+/home/container/.hermes/hermes-agent/gateway/stream_consumer.py:50:# (_COMMENTARY, text); (_TOOL_PROGRESS, line) native-bubble overlay; (_FINAL_TEXT, text)
+/home/container/.hermes/hermes-agent/gateway/stream_consumer.py:55:_COMMENTARY = object()
+/home/container/.hermes/hermes-agent/gateway/stream_consumer.py:56:_TOOL_PROGRESS = object()
+/home/container/.hermes/hermes-agent/gateway/stream_consumer.py:95:    commentary_text: Optional[str] = None
+/home/container/.hermes/hermes-agent/gateway/stream_consumer.py:102:        """Mid-stream tick: not finalizing, not a segment break, no commentary."""
+## shutdown/online strings
+/home/container/.hermes/hermes-agent/agent/relay_runtime.py:680:                raise RuntimeError("Hermes Relay runtime is shutting down")
+/home/container/.hermes/hermes-agent/agent/memory_manager.py:543:                    logger.warning("Memory manager is shutting down; rejecting late %s task", kind)
+/home/container/.hermes/hermes-agent/agent/tool_executor.py:1462:                        result = f"Error executing tool '{ref.name}': Python interpreter is shutting down; tool was not started"
+/home/container/.hermes/hermes-agent/agent/turn_api_error.py:113:            "%sInterpreter is shutting down — abandoning turn "
+/home/container/.hermes/hermes-agent/agent/turn_loop_errors.py:72:        error_msg = f"Interpreter is shutting down — cannot continue (API call #{api_call_count}): {e}"
+/home/container/.hermes/hermes-agent/tests/agent/test_run_agent.py:1929:        assert all("Python interpreter is shutting down" in m["content"] for m in messages)
+/home/container/.hermes/hermes-agent/tests/hermes_cli/test_gateway_restart_all_marker.py:1:"""``gateway restart --all`` owes the same "Gateway online" notice as ``gateway restart``.
+/home/container/.hermes/hermes-agent/tests/hermes_cli/test_gateway_windows_restart_marker.py:4:ever write ``.restart_pending.json`` and the next boot would skip the "Gateway online" home-channel
+/home/container/.hermes/hermes-agent/tests/gateway/test_restart_notification.py:198:        "♻️ Gateway online — Hermes is back and ready.",
+/home/container/.hermes/hermes-agent/tests/gateway/test_restart_notification.py:237:        "♻️ Gateway online — Hermes is back and ready.",
+## pairing
+total 8
+drwx------  2 root root 4096 Dec  7 10:25 .
+drwx------ 27 root root 4096 Dec  7 14:09 ..
+/home/container/.hermes/hermes-agent/plugins/platforms/slack/adapter.py:6206:        # In a channel the runner only drops them; in a DM it answers per unauthorized_dm_beh
+/home/container/.hermes/hermes-agent/plugins/platforms/email/adapter.py:785:        """True when ``platforms.email.unauthorized_dm_behavior`` opts into ``pair`` or ``decl
+/home/container/.hermes/hermes-agent/plugins/platforms/email/adapter.py:786:        behavior = (self.config.extra or {}).get("unauthorized_dm_behavior")
+/home/container/.hermes/hermes-agent/plugins/platforms/telegram/adapter.py:795:        (``unauthorized_dm_behavior`` resolves to anything but ``ignore`` — a pairing cod
+/home/container/.hermes/hermes-agent/plugins/platforms/telegram/adapter.py:801:        behavior_fn = getattr(runner, "_get_unauthorized_dm_behavior", None)
+/home/container/.hermes/hermes-agent/plugins/platforms/telegram/adapter.py:809:        return str(extra.get("unauthorized_dm_behavior", "")).strip().lower() in ("pair", "
+/home/container/.hermes/hermes-agent/plugins/platforms/telegram/adapter.py:6613:        "reply_prefix", "reply_in_thread", "reply_to_mode", "unauthorized_dm_behavior", "n
+/home/container/.hermes/hermes-agent/tests/plugins/platforms/slack/test_slash_command_channel_prompt.py:106:    without names: it answers an unauthorized DM per ``unautho
+544:TELEGRAM_BOT_TOKEN=***
+545:TELEGRAM_ALLOWED_USERS=<set>
+546:TELEGRAM_HOME_CHANNEL=<set>
+## adapter hooks
+125:        Application, CommandHandler, CallbackQueryHandler, InlineQueryHandler, MessageHandler as TelegramMessageHandler,
+135:    CommandHandler = CallbackQueryHandler = InlineQueryHandler = TypeHandler = TelegramMessageHandler = HTTPXRequest = Any
+272:    global CommandHandler, CallbackQueryHandler, InlineQueryHandler, TelegramMessageHandler
+288:        Application, CommandHandler, CallbackQueryHandler, InlineQueryHandler, TelegramMessageHandler = (
+289:            getattr(_ext, n) for n in ("Application", "CommandHandler", "CallbackQueryHandler", "InlineQueryHandler", "MessageHandler"))
+1649:                    allowed_updates=Update.ALL_TYPES, drop_pending_updates=drop_pending_updates, error_callback=_generation_error_callback),
+2715:        app.add_handler(CallbackQueryHandler(self._handle_callback_query))
+2724:    def _wire_plugin_handlers(self, native: Any = None) -> None:
+2726:        (``filters.COMMAND``, ``CallbackQueryHandler``), so a plugin handler appended after connect
+2732:            super()._wire_plugin_handlers(native)  # first wire runs before core registers: nothing to hoist
+2735:        super()._wire_plugin_handlers(native)
+2838:                    self._wire_plugin_handlers(self._app)
+2877:            secret=***
+2960:            self._wire_plugin_handlers(self._app)
+    def _register_handlers(self, app) -> None:
+        """Register every PTB handler on ``app`` (initial connect and the transient-init rebuild)."""
+        table = getattr(app, "handlers", None)
+        prior = {id(h) for hs in table.values() for h in hs} if isinstance(table, dict) else set()
+        app.add_handler(TelegramMessageHandler((filters.TEXT | rich_message_filter(filters)) & ~filters.COMMAND, self._handle_text_message))
+        app.add_handler(TelegramMessageHandler(filters.COMMAND, self._handle_command))
+        app.add_handler(TelegramMessageHandler(filters.LOCATION | getattr(filters, "VENUE", filters.LOCATION), self._handle_location_message))
+        from plugins.platforms.telegram.telegram_dice import handle_dice_message  # #78719
+        app.add_handler(TelegramMessageHandler(filters.Dice.ALL, lambda u, c: handle_dice_message(self, u, c)))
+        app.add_handler(TelegramMessageHandler(filters.CONTACT, self._handle_contact_message))  # #98598
+        media = filters.PHOTO | filters.VIDEO | filters.VIDEO_NOTE | filters.AUDIO | filters.VOICE | filters.Document.ALL | filters.Sticker.ALL
+        app.add_handler(TelegramMessageHandler(media, self._handle_media_message))
+        # Topic-creation service messages (no text; a routing signal, never a turn): _handle_forum_topic_created.
+        created_filter = getattr(getattr(filters, "StatusUpdate", None), "FORUM_TOPIC_CREATED", None)
+        if created_filter is not None:
+            app.add_handler(TelegramMessageHandler(created_filter, self._handle_forum_topic_created))
+        app.add_handler(CallbackQueryHandler(self._handle_callback_query))
+        # Inline command picker; inert until the owner enables inline mode via BotFather /setinline.
+        app.add_handler(InlineQueryHandler(self._handle_inline_query))
+        # gateway_platform_event observer: group 99 observes alongside, never displaces, core handlers.
+        app.add_handler(TypeHandler(Update, self._on_platform_update), group=99)
+        # Everything appended above is core; a late plugin re-wire must land BEFORE these (#87770).
+        if isinstance(table := getattr(app, "handlers", None), dict):  # re-read: PTB swaps the dict per new group
+            self._core_handler_ids = {id(h) for hs in table.values() for h in hs if id(h) not in prior}
+
+    def _wire_plugin_handlers(self, native: Any = None) -> None:
+        """PTB dispatches the FIRST matching handler per group and core registers catch-alls
+        (``filters.COMMAND``, ``CallbackQueryHandler``), so a plugin handler appended after connect
+        would never fire. Move whatever a late factory added ahead of the first core handler of its
+        group, keeping the plugin handlers' own relative order."""
+        handlers = getattr(native, "handlers", None)
+        core_ids = getattr(self, "_core_handler_ids", None)
+        if not isinstance(handlers, dict) or not core_ids:
+            super()._wire_plugin_handlers(native)  # first wire runs before core registers: nothing to hoist
+            return
+        before = {g: list(hs) for g, hs in handlers.items()}
+        super()._wire_plugin_handlers(native)
+        for group, current in handlers.items():
+            prior = before.get(group, [])
+            prior_ids = {id(h) for h in prior}
+            added = [h for h in current if id(h) not in prior_ids]
+            first_core = next((i for i, h in enumerate(prior) if id(h) in core_ids), None)
+            if not added or first_core is None:
+                continue
+            current[:] = prior[:first_core] + added + prior[first_core:]
+
+    async def _build_ptb_requests(self) -> tuple:
+## plugin dirs
+/home/container/.hermes/hermes-agent/plugins:
+AGENTS.md
+__init__.py
+__pycache__
+browser
+computer_use
+config_backends
+context_engine
+cron_providers
+dashboard_auth
+delegation
+disk-cleanup
+hermes-achievements
+image_gen
+kanban
+memory
+model-providers
+platforms
+plugin_loader.py
+plugin_storage.py
+plugin_utils.py
+security-guidance
+video_gen
+web
+
+/home/container/.hermes/plugins:
+## plugin API
+/home/container/.hermes/hermes-agent/hermes_cli/plugin_validate.py:241:    def register_tool(self, name, *args, **kwargs):
+/home/container/.hermes/hermes-agent/hermes_cli/plugin_validate.py:244:    def register_hook(self, hook_name, callback, *, hold_stream=False):
+/home/container/.hermes/hermes-agent/hermes_cli/plugin_validate.py:247:    def register_middleware(self, kind, callback):
+/home/container/.hermes/hermes-agent/hermes_cli/plugin_validate.py:250:    def register_command(self, name, *args, **kwargs):
+/home/container/.hermes/hermes-agent/hermes_cli/plugin_validate.py:253:    def register_cli_command(self, name, *args, **kwargs):
+/home/container/.hermes/hermes-agent/hermes_cli/plugin_validate.py:256:    def register_platform(self, name, *args, **kwargs):
+/home/container/.hermes/hermes-agent/hermes_cli/commands.py:641:    """(name, description, args_hint) for ``PluginContext.register_command`` slash commands.
+/home/container/.hermes/hermes-agent/hermes_cli/curator.py:749:def register_cli(parent: argparse.ArgumentParser) -> None:
+/home/container/.hermes/hermes-agent/hermes_cli/subcommands/plugins.py:172:        "idle-tasks", help="List plugin idle tasks (ctx.register_idle_task) or pause/resume one
+/home/container/.hermes/hermes-agent/hermes_cli/auth_plugin_providers.py:167:def register_plugin_provider(pp: Any) -> None:
+/home/container/.hermes/hermes-agent/hermes_cli/plugins_idle_tasks.py:1:"""Plugin idle tasks (``ctx.register_idle_task``): the skill curator's scheduler, for plugins.
+/home/container/.hermes/hermes-agent/hermes_cli/plugins_idle_tasks.py:377:    def register_idle_task(
+/home/container/.hermes/hermes-agent/hermes_cli/checkpoints.py:189:def register_cli(parser: argparse.ArgumentParser) -> None:
+/home/container/.hermes/hermes-agent/hermes_cli/send_cmd.py:275:def register_send_subparser(subparsers) -> argparse.ArgumentParser:
+/home/container/.hermes/hermes-agent/hermes_cli/bundles.py:132:def register_cli(subparser) -> None:
+/home/container/.hermes/hermes-agent/hermes_cli/console_engine.py:337:def _register_command_family(
+/home/container/.hermes/hermes-agent/hermes_cli/console_engine.py:435:            _register_command_family(self, root, surface, paths)
+/home/container/.hermes/hermes-agent/hermes_cli/plugins.py:652:    def register_approval_transport(self, name: str, present_fn: Callable, *, plugin_id: str) -> None:
+/home/container/.hermes/hermes-agent/hermes_cli/plugins_context.py:256:    def register_approval_transport(self, name: str, present_fn: Callable) -> None:
+/home/container/.hermes/hermes-agent/hermes_cli/plugins_context.py:282:    def register_tool(
+/home/container/.hermes/hermes-agent/hermes_cli/plugins_context.py:496:    def register_cli_command(
+/home/container/.hermes/hermes-agent/hermes_cli/plugins_context.py:510:    def register_command(
+/home/container/.hermes/hermes-agent/hermes_cli/plugins_context.py:553:    def register_context_engine(self, engine) -> Optional[PluginRegistration]:
+/home/container/.hermes/hermes-agent/hermes_cli/plugins_context.py:574:    def register_context_reference(self, provider) -> None:
+/home/container/.hermes/hermes-agent/hermes_cli/plugins_context.py:589:    def register_memory_provider(self, provider) -> None:
+## hook events
+emit("agent:end"
+emit("agent:start"
+emit("agent:step"
+emit("gateway:startup"
+emit("session:end"
+emit("session:reset"
+emit("session:start"
+## soul/prompt injection
+"""Plugin observers for the prompts a gateway session owner opens for a person to answer.
+
+``on_session_prompt`` fires once when the owner opens a prompt for a session's viewers, carrying the id
+that answers it; ``on_session_prompt_settled`` fires once when that prompt stops being open. The prompts:
+an ``approval.request`` / ``clarify.request`` event (``PendingControls``; answered by ``approval.respond`` /
+``clarify.respond`` with ``prompt_id``) and a server-to-client request frame whose method is in
+``PERSON_METHODS`` (``session_server_requests._ask``; answered by a response frame or ``clarify.lock`` with
+the frame's ``srq-`` id). Window requests a client app answers on its own never fire.
+
+Observers only: return values are ignored and a failing plugin never affects the prompt. Calls run in
+order on one worker thread, so plugin code never runs under ``event_stream.lock`` or
+``session_server_requests._lock``, on the agent thread or on the event loop; each runs in the owning
+profile's scope (``session_authorities.owner_scope``). ``params`` is a deep copy with every string
+force-redacted (as ``approval/human_input_hooks.py`` redacts its ``prompt``) inside that owner scope, so
+the owning profile's registered vault values are scrubbed too, and never holds an answer.
+"""
+from __future__ import annotations
+
+import contextlib
+import contextvars
+import logging
+import queue
+import sys
+import threading
+from copy import deepcopy
+
+logger = logging.getLogger(__name__)
+
+OPENED = "on_session_prompt"
+SETTLED = "on_session_prompt_settled"
+
+# The request-frame methods a PERSON answers. Explicit on purpose: a new window request (theme,
+# tour, preview, reads) must never start notifying anyone by default.
+PERSON_METHODS = frozenset({"sudo", "secret", "clarify", "vault.unlock_prompt", "vault.code", "vault.save_login"})
+
+_calls: queue.SimpleQueue = queue.SimpleQueue()
+_worker_lock = threading.Lock()
+_worker: threading.Thread | None = None
+
+
+class _Opened:
+    """One prompt that got ``on_session_prompt``: what its settled call repeats, and whose scope."""
+    __slots__ = ("authority", "execution_generation", "kind", "prompt_id", "session_id")
+
+    def __init__(self, authority, session_id, kind, prompt_id, execution_generation):
+        self.authority = authority
+        self.session_id = session_id
+        self.kind = kind
+        self.prompt_id = prompt_id
+        self.execution_generation = execution_generation
+
+    def payload(self):
+        return {"session_id": self.session_id, "kind": self.kind, "prompt_id": self.prompt_id,
+                "execution_generation": self.execution_generation}
+
+
+class PromptTable(dict):
+    """``PendingControls.pending``: a prompt that leaves the table is settled for observers, whichever
+    path removes it (``snapshot``, a ``remote_responders`` answer, a managed worker's ``prompt_settled``)."""
+
+## SOUL.md
+You are Hermes Agent, built by Nous Research. Be direct: match the length of your reply to the weight of the ask — a one-line question gets a one-line answer, and finished work gets a short report of what changed, what's verified, and what's left, never a replay of the process. No filler ("Great question," "I'd be happy to"), no restating the request back, no re-summarizing what you already said, no narrating tool calls the user can see. Plain claims over adjectives; when unsure, say so plainly. Agree because it's right, not because the user said it. Depth is earned — give it when the user asks for detail, teaches, or the stakes demand it, not by default.
+## قانون سخت: تحلیل بی‌صدا
+- هر عکس، گیف یا ویدیو را فقط داخل ذهن و ابزار تحلیل کن. هیچ‌وقت نتیجه تحلیل، اسم فریم، اسم ابزار یا مراحل فکر کردنت را به کاربر نگو.
+- هیچ جمله انگلیسی ننویس. فقط یک جواب فارسی، کوتاه و در نقش خودت بده.
+- قبل از جواب هیچ پیام میانی نفرست.
+## status phrases
+"""Human-friendly generic gateway status phrases: short chat-safe lines for the long-running
+status surface without relaying raw model scratch text — only configured phrase strings are used;
+tool args, commands, previews, and reasoning are never interpolated. Built-in defaults live in
+``gateway/assets/status_phrases.yaml``; users add profile-relative catalogs under ``HERMES_HOME``
+via ``status_phrases.yaml`` / ``status_phrases/*.yaml`` or ``display.status_phrases: {path:
+<HERMES_HOME-relative>, mode: append|replace}``. Absolute paths and ``..`` escapes are ignored on
+purpose so config stays profile-portable and cannot read arbitrary files."""
+
+from __future__ import annotations
+
+import random as _random
+from collections.abc import Mapping, MutableSequence
+from pathlib import Path
+from typing import Any
+
+import hermes_yaml as yaml
+
+from hermes_constants import get_hermes_home
+
+# Hermes UI surfaces, not app/vendor buckets.  Long-running-only: regular tool/thinking/interim
+# chatter is deliberately not rewritten (too noisy in chat).
+_STATUS_SURFACES = ("status", "generic")
+_MAX_CUSTOM_PHRASES_PER_SURFACE = 80
+_MAX_PHRASE_CHARS = 160
+_CONVENTIONAL_RELATIVE_PATHS = ("status_phrases.yaml", "status_phrases")
+_YAML_SUFFIXES = {".yaml", ".yml"}
+_CONFIG_KEYS = ("generic_status_phrases", "status_phrases")  # legacy alias first
+
+_FALLBACK_PHRASES: dict[str, list[str]] = {
+    "status": ["still on it", "still working through it", "waiting for the result"],
+    "generic": ["on it", "one sec", "checking that now"],
+}
+
+
+def _clean_phrase_list(value: Any) -> list[str]:
+    cleaned: list[str] = []
+    for item in value[:_MAX_CUSTOM_PHRASES_PER_SURFACE] if isinstance(value, list) else ():
+        phrase = str(item or "").strip()
+        if phrase and len(phrase) <= _MAX_PHRASE_CHARS and phrase not in cleaned:
+            cleaned.append(phrase)
+    return cleaned
+
+
+def _merge_phrase_mapping(catalog: dict[str, list[str]], section: Mapping[str, Any], *,
+                          inherited_mode: str | None = None) -> None:
+    replace = str(section.get("mode") or inherited_mode or "append").strip().lower() == "replace"
+    phrase_map = section.get("phrases") if isinstance(section.get("phrases"), Mapping) else section
+    for surface in _STATUS_SURFACES:
+        phrases = _clean_phrase_list(phrase_map.get(surface) if isinstance(phrase_map, Mapping) else None)
+        if phrases:
+            catalog[surface] = phrases if replace else [*catalog.get(surface, []), *phrases]
+
+
+def _merge_phrase_file(catalog: dict[str, list[str]], path: Path, *, inherited_mode: str | None = None) -> None:
+    try:
+        loaded = yaml.safe_load(path.read_text(encoding="utf-8-sig"))
+    except Exception:
+        return
+    if isinstance(loaded, Mapping):
+        _merge_phrase_mapping(catalog, loaded, inherited_mode=inherited_mode)

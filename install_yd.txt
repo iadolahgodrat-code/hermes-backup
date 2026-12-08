@@ -1,0 +1,2 @@
+SELFTEST OK
+INSTALLED OK. gateway NOT restarted.

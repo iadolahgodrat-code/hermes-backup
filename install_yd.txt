@@ -1,2 +1,3 @@
 SELFTEST OK
+config: already has block
 INSTALLED OK. gateway NOT restarted.

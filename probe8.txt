@@ -1,0 +1,380 @@
+## slash_commands_model
+        async def _on_cost_confirm(choice: str) -> str:
+            if choice == "cancel":
+                return t("gateway.model.switch_cancelled", model=ctx.current_model or t("gateway.shared.unknown_value"))
+            # "once" and "always" both proceed — selection guards have no persistent opt-out.
+            return await self._commit_model_switch(result, ctx, source=ctx.source)
+
+        _p = self._typed_command_prefix_for(event.source.platform)
+        message = t("gateway.model.guard_confirm", title=warning.title, message=warning.message, prefix=_p)
+        return True, await self._request_slash_confirm(
+            event=event, command="model", title=warning.title, message=message, handler=_on_cost_confirm,
+        )
+
+    async def _handle_model_command(self, event: MessageEvent) -> Optional[str]:
+        """Handle /model command — switch model. Taken under the switch lock BEFORE the first await so
+        concurrent commands commit in issue order (see ``_model_switch_lock``)."""
+        from hermes_cli.codex_runtime_switch import runtime_flag_args
+        if (runtime_args := runtime_flag_args(event.get_command_args())) is not None:
+            # The access gate admitted /model; the runtime write is its own ``model-runtime`` permission.
+            if event.source is not None and (denied := self._check_slash_access(event.source, "model-runtime")):
+                return denied
+            return await self._handle_codex_runtime_command(event, args=runtime_args)
+        async with self._model_switch_lock():
+            return await self._handle_model_command_locked(event)
+
+    async def _handle_model_command_locked(self, event: MessageEvent) -> Optional[str]:
+        from gateway.run import _hermes_home
+        from hermes_cli.model_switch import parse_model_switch_args, resolve_persist_behavior
+
+        profile_home = None
+        if getattr(getattr(self, "config", None), "multiplex_profiles", False):
+            profile_home = self._resolve_profile_home_for_source(event.source)
+        request = parse_model_switch_args(event.get_command_args().strip())  # single-owner parser
+        if request.errors:
+            return f"❌ {request.error_messages()[0]}"  # gateway decoration over canonical copy
+        if request.force_refresh:  # bust the disk cache so the picker shows live data
+            with contextlib.suppress(Exception):
+                from hermes_cli.models import clear_provider_models_cache
+                clear_provider_models_cache()
+        # Normalize like a message turn (Telegram DM topic recovery) before deriving the override
+        # key, so the override lands under the key the next turn reads.
+        # Check for session override. See #30479.
+        source = await asyncio.to_thread(self._normalize_source_for_session_key, event.source)
+        session_key = self._session_key_for_source(source)
+        ctx = _ModelSwitchContext(
+            # Gateway routing columns — forward ALL of them at CREATE time, same fix as the
+            # compression-rotation bug in agent/conversation_compression.py. Without these, the branched
+            # child row has NULL routing columns until switch_session() below calls
+            # _record_gateway_session_peer() — a crash/kill anywhere between here and there (most plausibly
+            # mid-history-copy, since each append_message call a few lines down is independently
+            # best-effort) leaves the branch permanently unroutable: unreachable by chat/thread lookup, and
+            # unreachable via /resume's IDOR guard too (which requires the row's chat_id/thread_id to match
+            # the caller's). user_id is critical for the fallback lookup path (hermes_state.py:1994-2009)
+            # that searches by the complete peer tuple when session_key doesn't match. origin_json and
+            # display_name complete the identity (same shape as the reset path's db_create_kwargs in
+            # gateway/session.py, #82633) so consumers that read routing/presentation data from state.db
+            # (the mcp-serve plugin, mirror, channel directory) see the branch row fully formed with zero backfill gap.
+            session_key=session_key,
+            source=source,
+            config_path=(profile_home or _hermes_home) / "config.yaml",
+            persist_global=resolve_persist_behavior(
+                request.is_global, request.is_session, is_once=request.is_once,
+                explicit_provider=request.explicit_provider,
+            ),
+            one_turn=request.is_once,
+            reasoning_effort=request.reasoning_effort,
+            restore_snapshot=self._snapshot_session_model_override(session_key) if request.is_once else None,
+        )
+        ctx.read_config()
+        if request.is_reset:
+            return await self._handle_model_reset(event, ctx)
+        # Turn precedence: session /model > channel_overrides > config.yaml.
+        # The channel's full route as the turn resolves it, so a config-backed endpoint (custom) survives.
+        from gateway.session_info_route import channel_override_route
+        _ch_model, _ch_route, _ch_forced = await asyncio.to_thread(lambda: channel_override_route(
+            self._serving_channel_config(source) if source is not None else None, source))
+        if _ch_model:
+            ctx.apply_override({"model": _ch_model, **(_ch_route or ({"provider": _ch_forced} if _ch_forced else {}))})
+        ctx.apply_override(self._session_model_overrides.get(session_key, {}))
+        if not request.target and not request.explicit_provider:
+            return await self._model_listing_reply(event, ctx, profile_home)
+        result, error = await self._perform_model_switch(ctx, request.target, request.explicit_provider, source)
+        if error is not None:
+            return error
+        guard_fired, guard_reply = await self._model_selection_guard_reply(event, ctx, result)
+        if guard_fired:
+            return guard_reply
+        return await self._commit_model_switch_locked(result, ctx, source=source, picker=False)
+
+    def _channel_default_route(self, source, config_path) -> tuple[str, str]:
+        """``(model, provider)`` this chat runs with no session override: channel_overrides, else the
+        owning profile's config.yaml (read from *config_path*: slash dispatch runs outside the routed
+        profile's scope on a multiplexed runner)."""
+        from gateway.run import _load_gateway_config, _resolve_gateway_model
+        cfg = _load_gateway_config(config_path=config_path) or {}
+        model_cfg = cfg.get("model")
+        provider = str(model_cfg.get("provider") or "") if isinstance(model_cfg, dict) else ""
+        channel = self._channel_override_for(source)
+        if channel is not None and channel.model:
+            return channel.model, channel.provider or ""
+        return _resolve_gateway_model(cfg), "" if provider.lower() == "auto" else provider
+
+    async def _handle_model_reset(self, event: MessageEvent, ctx: _ModelSwitchContext) -> Optional[str]:
+        """``/model reset``: drop this session's /model override (memory, store and any armed
+        ``--once`` restore) so the next turn resolves channel_overrides > config.yaml again. The
+        transcript is kept; before this the only way off a persisted override was ``/new``."""
+        source, session_key = ctx.source, ctx.session_key
+        default_model, default_provider = await asyncio.to_thread(
+            self._channel_default_route, source, ctx.config_path)
+        from gateway.session_setting_commands import local_authority_live
+        if local_authority_live(self, source)[1] is not None:
+            # A local session runs a frozen policy with no override tier: reset is a session-scoped
+            # pick of the configured default, committed by the owner like any typed /model.
+            ctx.persist_global = False
+            result, error = await self._perform_model_switch(ctx, default_model, default_provider, source)
+            if error is not None:
+                return error
+            return await self._commit_model_switch_locked(result, ctx, source=source, picker=False)
+        # A restart leaves the persisted override unloaded until first use: load it, or the reply
+        # says "none active" while the store resurrects it on the next message.
+        await asyncio.to_thread(self._rehydrate_session_model_override, session_key)
+        previous = self._session_model_overrides.pop(session_key, None)
+        if (_otr_state := self._peek_session_state(session_key)) is not None:
+            _otr_state.conversation.one_turn_restore = None
+        try:
+            await self.async_session_store.set_model_override(session_key, None)
+        except Exception:
+            logger.warning("Failed to clear persisted session model override", exc_info=True)
+        shown = default_model or t("gateway.shared.unknown_value")
+        if previous is None:
+            return t("gateway.model.reset_none", model=shown)
+        from hermes_cli.model_switch import format_model_for_display
+        _store = getattr(self, "persistence", None)
+        if _store is not None:  # the dashboard's session-model column (#34850)
+            try:
+                entry = await self.async_session_store.get_or_create_session(source)
+                await _store.aio.sessions.update_model(entry.session_id, default_model, provider=default_provider or None)
+            except Exception:
+                logger.debug("Failed to persist model reset to DB", exc_info=True)
+        if not hasattr(self, "_pending_model_notes"):
+            self._pending_model_notes = {}
+        self._pending_model_notes[session_key] = (
+            f"[Note: the session model override was cleared; model changed from "
+            f"{format_model_for_display(previous.get('model') or '')} back to the default "
+            f"{format_model_for_display(default_model)}. Adjust your self-identification accordingly.]")
+        self._evict_cached_agent(session_key)  # next turn builds from the default route
+        return t("gateway.model.reset_done", model=format_model_for_display(shown))
+
+    # -------------------------------------------------- usage-window limit: one-tap switch
+
+    def _schedule_usage_limit_offer(self, event: MessageEvent, limit: dict, *, session_key: str = "",
+                                    generation: Optional[int] = None) -> None:
+        """After a usage-window refusal's reply: offer the plan's recommended model as a button where the
+        platform already has quick-choice buttons, else one line of text.
+
+        Runs as the adapter's post-delivery callback, so the offer always lands under the reply (the reply
+        is sent after this turn returns). The tap switches this session only (never the default) and
+        re-sends the refused message, like /retry. No credits button in a chat: anyone in the room could
+        spend the owner's credits, so the Portal is named instead. Hermes never switches on its own."""
+        try:
+            adapter = self._delivery_adapter_for(event.source) if event.source is not None else None
+            register = getattr(adapter, "register_post_delivery_callback", None)
+            if session_key and callable(register):
+                register(session_key, lambda: self._offer_usage_limit_switch(event, limit, generation),
+                         generation=generation)
+                return
+            self._track_background_task(self._offer_usage_limit_switch(event, limit, generation))
+        except Exception:
+            logger.debug("usage-limit offer scheduling failed", exc_info=True)
+
+    async def _offer_usage_limit_switch(self, event: MessageEvent, limit: dict,
+                                        generation: Optional[int] = None) -> None:
+## session_mutation_model
+"""Resolve explicit model changes using the existing source model switch pipeline."""
+import asyncio
+import json
+import logging
+from dataclasses import asdict, replace
+from typing import NamedTuple
+
+from gateway.session_route_identity import ROUTE_BOUND_KEYS
+from persistence.core.errors import AuthorityRefusal
+
+logger = logging.getLogger(__name__)
+
+
+class _Route(NamedTuple):
+    provider: str
+    model: str
+    base_url: str
+    api_key: object  # a callable bearer (Azure Entra) stays callable
+
+
+def _current_route(authority, live, old):
+    """``(config, route)`` the session runs now, both from ONE read of the owning profile.
+
+    A following session runs the profile's current route, so its frozen creation endpoint beside
+    the current key would send that key to a host the profile left. Main switched from the live
+    runtime's whole tuple (``tui_gateway.model_switch._current_model_runtime``). The provider is
+    the configured name: a named ``providers:`` entry resolves to the bare ``custom`` class, and a
+    pick on the same entry must not read as a route change. Only the session's own route counts:
+    a fallback is where a turn lands, not what the user switches from. A route that cannot be
+    resolved here must not block leaving it: like main's agent-less ``--provider`` path, the
+    pick then switches from the configured provider alone and resolves its own target.
+    """
+    from gateway.session_policy import profile_read_scope
+    from hermes_cli.auth import AuthError
+    with profile_read_scope(old, authority):
+        config = old.config(authority)
+        block = config.get('model') or {}
+        try:
+            model, runtime = authority.runner._resolve_session_agent_runtime(
+                source=live.source, session_key=live.route, fallback=False)
+        except (AuthError, ValueError) as exc:
+            # A stopped local model server raises ValueError here. The session still has to be
+            # able to leave that route (#146253).
+            logger.debug("session model switch: current route unresolvable (%s); switching from "
+                         "the configured provider instead", exc)
+            return config, _Route(block.get('provider') or '', old.current_model(authority) or '',
+                                  block.get('base_url') or '', '')
+    return config, _Route(block.get('provider') or runtime.get('provider') or '', model or '',
+                          runtime.get('base_url') or '', runtime.get('api_key') or '')
+
+
+async def prepare_model(authority, live, payload, prepared):
+    from gateway.session_policy import restore_policy, bind_launch_key, bound_route_holds, route_launch_key
+    from gateway.session_policy_credentials import recover_config_secrets
+    from hermes_cli.model_switch import apply_model_selection, switch_model
+    from hermes_cli.config import get_compatible_custom_providers
+    old = restore_policy(prepared['snapshot']['receipt']['policy'])
+    config, current = _current_route(authority, live, old)
+    reset = is_model_reset(payload)
+    if reset:
+        payload = await asyncio.to_thread(_reset_payload, authority, old, current)
+        if 'status' in payload:
+            return payload
+    # A pick is an explicit user action: it resolves against the owning profile's CURRENT named
+    # providers, as CLI/TUI ``/model`` do (#139740). A following session's ``config`` already is
+    # the profile's current read; every other session keeps ``config`` for its own route below.
+    resolution = config if old.follows_profile else await asyncio.to_thread(
+        _provider_resolution_config, authority, config, old.ignore_user_config)
+
+    def switch(**kwargs):
+        result = switch_model(**kwargs)
+        return result, _alias_credential(authority, result)
+    result, alias_credential = await asyncio.to_thread(switch, raw_input=payload['model'],
+        current_provider=current.provider, current_model=current.model, current_base_url=current.base_url,
+        current_api_key=current.api_key, explicit_provider=payload.get('provider', ''),
+        is_global=False, user_providers=resolution.get('providers'),
+        custom_providers=get_compatible_custom_providers(resolution))
+    if not result.success:
+        raise AuthorityRefusal('model_resolution_failed')
+    # The configured default is the user's own choice: a reset is never held behind a cost ask.
+    refusal = None if reset else await _selection_guard_refusal(
+        authority, live, payload, prepared['snapshot'], current, result)
+    if refusal is not None:
+        return refusal
+    frozen = old.config()
+    # The committed selection freezes the ONE picked endpoint (its key stays a private secret).
+    provider_secrets, retired, moved = ({}, (), {}) if old.follows_profile else _freeze_selected_provider(
+        resolution, frozen, result.target_provider)
+    if old.follows_profile:
+        # A following session switches FROM the profile's current route: measured from its creation
+        # endpoint, a pick on the current one read as a route change and dropped its key_env pointer.
+        followed = config.get('model') or {}
+        # An inline key (or an alias key's pointer) authenticates the route it was picked on: once the
+        # followed route moved, the same-route cleanup below would keep it for the new endpoint.
+        held = bound_route_holds(frozen.get('model'), frozen, followed, config)
+        # Every other route-bound key follows the profile's current route.
+        kept = ('api_key', 'api', 'api_key_from') if held else ()
+        route_keys = tuple(k for k in ROUTE_BOUND_KEYS if k not in kept)
+        frozen['model'] = {k: v for k, v in (frozen.get('model') or {}).items() if k not in route_keys}
+        # The profile's inline key and its private-secret pointer are not copied into the receipt:
+        # its secrets stay at the profile's own path, never re-committed under this session.
+        frozen['model'].update({k: followed[k] for k in route_keys
+                                if k in followed and k not in ('api_key', 'api', 'api_key_from')})
+    # The one selection shape config.yaml gets (#25106): api_mode follows the target, a context pin
+    # and the endpoint-bound credential fields (inline key, key_env/api_key_env) drop on a route change.
+    # Off-loop: the context-pin check can do cold-start disk I/O.
+    frozen['model'] = await asyncio.to_thread(apply_model_selection, frozen.get('model'), result)
+    if 'reasoning' in payload:
+        # The level picked with the model lands in the same commit (as prepare_reasoning writes it).
+        from gateway.session_policy import pin_reasoning_effort
+        pin_reasoning_effort(frozen, payload['reasoning'], session=True)
+    if old.follows_profile:
+        # A committed /model holds while the profile still targets what it targets now (main's
+        # composer_override_profile); a later profile edit supersedes it.
+        from gateway.run import _load_gateway_config
+        from gateway.session_persistence import authority_persistence
+        from gateway.session_policy import present_sections, profile_target
+        home = authority_persistence(authority).scope.profile_dir
+        live = await asyncio.to_thread(lambda: _load_gateway_config(home / 'config.yaml'))
+        frozen['model']['selection_profile'] = list(profile_target(present_sections(live)))
+    # A direct alias's own credential is part of the selection (never ``result.api_key``, which the
+    # switch resolved for its probe): its env pointer is committed and re-read every turn; a literal
+    # key is a private config secret at the alias entry's own path (what a restarted owner re-reads)
+    # and the receipt keeps only a pointer to it, which config() projects into ``model.api_key``.
+    key_env, source, alias_key = alias_credential
+    key_env = key_env or _selected_provider_key_env(resolution, result.target_provider)
+    if key_env:
+        frozen['model']['key_env'] = key_env
+    if source:
+        frozen['model'].update(api_key=None, api_key_from=list(source))
+    elif 'api_key' not in frozen['model']:
+        frozen['model'].pop('api_key_from', None)
+    # Creation identity (request_json) remains immutable; runtime selection lives in the policy.
+    policy = replace(old, model=result.new_model, config_json=json.dumps(frozen))
+    secrets = recover_config_secrets(authority, old) if old.config_secret_ref else {}
+    # The picked entry's private subtree is replaced whole: a key or header its current declaration
+    # withdrew must not follow it to the new endpoint.
+    # An unrelated entry the pick displaced carries its own secrets to its new index.
+    secrets = {moved.get(path[:2], path[:2]) + path[2:]: value for path, value in secrets.items()}
+    secrets = {path: value for path, value in secrets.items() if path[:2] not in retired}
+## picker_switch
+        await self._picker_edit(query, self._provider_list_text(state["current_model"], provider_label, provider_page_info), keyboard)
+
+    async def _picker_selection(self, query, state: dict, raw_idx: str) -> Optional[tuple]:
+        """Resolve ``mm:``/``mc:`` index → ``(idx, model_id, provider_slug, callback)``; answers + None on error."""
+        try:
+            idx = int(raw_idx)
+        except ValueError:
+            await answer_callback(query, _toast("platform.telegram.picker.invalid_selection"))
+            return None
+        model_list = state.get("model_list", [])
+        if idx < 0 or idx >= len(model_list):
+            await answer_callback(query, _toast("platform.telegram.picker.invalid_model_index"))
+            return None
+        callback = state.get("on_model_selected")
+        if not callback:
+            await answer_or_note(self, query, _toast("platform.telegram.picker.expired"))
+            return None
+        return idx, model_list[idx], state.get("selected_provider", ""), callback
+
+    async def _picker_switch(self, query, chat_id: str, model_id: str, provider_slug: str, callback) -> None:
+        """Perform the model switch, render the result, and drop the picker state."""
+        switch_failed = False
+        try:
+            result_text = await callback(chat_id, model_id, provider_slug)
+        except Exception as exc:
+            logger.error("Model picker switch failed: %s", exc)
+            result_text = t("platform.telegram.picker.switch_error", error=str(exc))
+            switch_failed = True
+        await self._edit_result_text(query, result_text)
+        await answer_callback(query, _toast("platform.telegram.picker.switch_failed" if switch_failed else "platform.telegram.picker.switched"))
+        self._model_picker_state.pop(chat_id, None)
+
+    @staticmethod
+    async def _parse_page(query, raw: str) -> Optional[int]:
+        try:
+            return int(raw)
+        except ValueError:
+            await answer_callback(query, _toast("platform.telegram.picker.invalid_page"))
+            return None
+
+    async def _handle_model_picker_callback(self, query, data: str, chat_id: str) -> None:
+        """Handle model picker callbacks (mp:/mpg:/mpv:/mm:/mc:/mb/mx/mg:)."""
+        state = self._model_picker_state.get(chat_id)
+        if not state:
+            await answer_or_note(self, query, _toast("platform.telegram.picker.expired_model"))
+            return
+        get_label = self._provider_get_label()
+        if data.startswith("mp:"):  # provider selected: show model buttons (page 0)
+            provider_slug = data[3:]
+            provider = next((p for p in state["providers"] if p["slug"] == provider_slug), None)
+            if not provider:
+## receipts
+483:        self._update_receipt_dir = get_hermes_home()
+484:        self._update_receipts_loaded: set = set()
+485:        self._update_receipts_dirty: set = set()
+486:        self._update_receipt_flush: Optional[asyncio.Task] = None
+590:        # them up to 24 h, update receipts dedupe ones already handled). extra.drop_pending_on_cold_boot:
+1860:    async def _stop_updater_or_go_fatal(self, app, what: str, *, skip_read_receipt_cleanup: bool = False) -> bool:
+1867:                if skip_read_receipt_cleanup:
+1868:                    # PTB's stop() finishes with a read-receipt getUpdates(timeout=0) that re-uses the very
+1872:                    # _last_update_id, and admission receipts (#120257) dedupe the at-most-one unconfirmed
+1873:                    # batch, so a no-op receipt costs no redelivery (None logs PTB's false refetch WARNING).
+1933:        if not await self._stop_updater_or_go_fatal(app, "network-recovery", skip_read_receipt_cleanup=True) or self._teardown_started:
+3175:        await land_persisted_state(self)  # update receipts + flood windows, before a replacement reads them
+3807:            # Installed BEFORE the send: while its receipt is pending, an older card must already be stale.
+4873:        delivered, ambiguous = await send_animations(self, chat_id, animations, metadata, human_delay)  # a lost GIF receipt stays unknown

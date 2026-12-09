@@ -1,0 +1,246 @@
+## trace tail
+03:24:52 sendMessage chat=6528998017 keys=allow_paid_broadcast,business_connection_id,caption,caption_entities,chat_id,direct_messages_topic_id,disable_notificati text='\\[\\[react:🔥\\]\\]\nمیخوای وا هیدر کدکدت کنم؟'
+03:25:02 sendMessage chat=-1003725677331 keys=allow_paid_broadcast,business_connection_id,caption,caption_entities,chat_id,direct_messages_topic_id,disable_notificati text='\\[\\[react:🔥\\]\\]\nاوجورری سل نکو قینهر ▉'
+03:25:02 editMessageText chat=-1003725677331 keys=allow_paid_broadcast,business_connection_id,caption,caption_entities,chat_id,direct_messages_topic_id,disable_notificati text='\\[\\[react:🔥\\]\\]\nاوجورری سل نکو قینهر'
+03:25:02 editMessageText chat=-1003725677331 keys=allow_paid_broadcast,business_connection_id,caption,caption_entities,chat_id,direct_messages_topic_id,disable_notificati text='\\[\\[react:🔥\\]\\]\nاوجورری سل نکو قینهر'
+03:25:15 sendMessage chat=-1003725677331 keys=allow_paid_broadcast,business_connection_id,caption,caption_entities,chat_id,direct_messages_topic_id,disable_notificati text='\\[\\[react ▉'
+03:25:15 editMessageText chat=-1003725677331 keys=allow_paid_broadcast,business_connection_id,caption,caption_entities,chat_id,direct_messages_topic_id,disable_notificati text='\\[\\[react:🔥\\]\\]\nکج سل منی منم قینت'
+03:25:15 editMessageText chat=-1003725677331 keys=allow_paid_broadcast,business_connection_id,caption,caption_entities,chat_id,direct_messages_topic_id,disable_notificati text='\\[\\[react:🔥\\]\\]\nکج سل منی منم قینت'
+03:25:39 sendRichMessageDraft chat=6528998017 keys=chat_id,draft_id,rich_message text='پ کفری شدن و شل کردن توازنه؛ همون حالتی که طرف'
+03:25:39 sendMessage chat=6528998017 keys=allow_paid_broadcast,business_connection_id,caption,caption_entities,chat_id,direct_messages_topic_id,disable_notificati text='پ کفری شدن و شل کردن توازنه؛ همون حالتی که طرف داره شاخ\u200cبازی درمیاره ولی تو فقط می\u200cخوای رد'
+03:25:43 sendMessage chat=-1003725677331 keys=allow_paid_broadcast,business_connection_id,caption,caption_entities,chat_id,direct_messages_topic_id,disable_notificati text='✨ Session reset\\! Starting fresh\\.\n\n◆ Model: `iadolah-default`\n◆ Provider: custom\n◆ Contex'
+03:26:17 sendRichMessageDraft chat=6528998017 keys=chat_id,draft_id,rich_message text='چشم و دل سیرم کور شد سالار!'
+03:26:17 sendMessage chat=6528998017 keys=allow_paid_broadcast,business_connection_id,caption,caption_entities,chat_id,direct_messages_topic_id,disable_notificati text='\\[\\[react:🔥\\]\\]\nچشم و دل سیرم کور شد سالار\\! "در طریقت ما کافران را با خدا کار است\\.\\.\\." '
+03:26:26 sendMessage chat=6528998017 keys=allow_paid_broadcast,business_connection_id,caption,caption_entities,chat_id,direct_messages_topic_id,disable_notificati text='\\[\\[react:😜\\]\\]\nزبان درازی\u200cات تا ته حلقمه، مرامت طلاست\\!'
+03:26:43 sendMessage chat=6528998017 keys=allow_paid_broadcast,business_connection_id,caption,caption_entities,chat_id,direct_messages_topic_id,disable_notificati text='\\[\\[react:😜\\]\\]\nچشمک نزن که دلمون رفت وسط قاب گوشی\\!'
+03:27:37 getFile chat=None keys=file_id text=''
+03:27:46 sendRichMessageDraft chat=6528998017 keys=chat_id,draft_id,rich_message text='اوجورری را نرو قینکش!'
+03:27:46 sendMessage chat=6528998017 keys=allow_paid_broadcast,business_connection_id,caption,caption_entities,chat_id,direct_messages_topic_id,disable_notificati text='\\[\\[react:🔥\\]\\]\nاوجورری را نرو قینکش\\!'
+03:27:50 sendMessage chat=-1003725677331 keys=allow_paid_broadcast,business_connection_id,caption,caption_entities,chat_id,direct_messages_topic_id,disable_notificati text='\\[\\[react:🤪\\]\\] چته زبون درمیاری؟ 🥀 ▉'
+03:27:50 editMessageText chat=-1003725677331 keys=allow_paid_broadcast,business_connection_id,caption,caption_entities,chat_id,direct_messages_topic_id,disable_notificati text='\\[\\[react:🤪\\]\\] چته زبون درمیاری؟ 🥀'
+03:27:50 editMessageText chat=-1003725677331 keys=allow_paid_broadcast,business_connection_id,caption,caption_entities,chat_id,direct_messages_topic_id,disable_notificati text='\\[\\[react:🤪\\]\\] چته زبون درمیاری؟ 🥀'
+03:28:15 sendRichMessageDraft chat=6528998017 keys=chat_id,draft_id,rich_message text='باز زبان\u200cد'
+03:28:15 sendMessage chat=6528998017 keys=allow_paid_broadcast,business_connection_id,caption,caption_entities,chat_id,direct_messages_topic_id,disable_notificati text='\\[\\[react:😜\\]\\]\nباز زبان\u200cدراز شدی\\! مرامت طلاست، ولی این جلف\u200cبازی\u200cها بهت نمی\u200cآد سالار\\.'
+03:28:30 getFile chat=None keys=file_id text=''
+03:28:39 sendRichMessageDraft chat=6528998017 keys=chat_id,draft_id,rich_message text='کج سل منی منم قینت!'
+03:28:40 sendMessage chat=6528998017 keys=allow_paid_broadcast,business_connection_id,caption,caption_entities,chat_id,direct_messages_topic_id,disable_notificati text='\\[\\[react:🔥\\]\\]\nکج سل منی منم قینت\\!'
+03:28:56 sendRichMessageDraft chat=6528998017 keys=chat_id,draft_id,rich_message text='میخوای وا هیدر کدکدت'
+03:28:56 sendMessage chat=6528998017 keys=allow_paid_broadcast,business_connection_id,caption,caption_entities,chat_id,direct_messages_topic_id,disable_notificati text='میخوای وا هیدر کدکدت کنم؟'
+03:29:09 sendRichMessageDraft chat=6528998017 keys=chat_id,draft_id,rich_message text='آره، ویدیو یا همون گیف بود سالار!'
+03:29:09 sendMessage chat=6528998017 keys=allow_paid_broadcast,business_connection_id,caption,caption_entities,chat_id,direct_messages_topic_id,disable_notificati text='آره، ویدیو یا همون گیف بود سالار\\!'
+03:29:48 sendRichMessageDraft chat=6528998017 keys=chat_id,draft_id,rich_message text='حق'
+03:29:48 sendMessage chat=6528998017 keys=allow_paid_broadcast,business_connection_id,caption,caption_entities,chat_id,direct_messages_topic_id,disable_notificati text='\\[\\[react:🤦\u200d♂️,🥀\\]\\]\nحق با توئه، مجسمه سنگی با اون قیافه پشم\u200cریزون و خنده\u200cاش رو اشتباه گرف'
+03:29:53 getFile chat=None keys=file_id text=''
+03:30:02 sendRichMessageDraft chat=6528998017 keys=chat_id,draft_id,rich_message text='قیام الان... مجسمه هم از خنده پاره شده!'
+03:30:02 sendMessage chat=6528998017 keys=allow_paid_broadcast,business_connection_id,caption,caption_entities,chat_id,direct_messages_topic_id,disable_notificati text='\\[\\[react:😂\\]\\]\nقیام الان\\.\\.\\. مجسمه هم از خنده پاره شده\\!'
+03:30:10 getFile chat=None keys=file_id text=''
+03:30:21 sendRichMessageDraft chat=6528998017 keys=chat_id,draft_id,rich_message text='اوجورری را نرو قینکش! کل'
+03:30:21 sendMessage chat=6528998017 keys=allow_paid_broadcast,business_connection_id,caption,caption_entities,chat_id,direct_messages_topic_id,disable_notificati text='\\[\\[react:🔥\\]\\]\nاوجورری را نرو قینکش\\! کلش رویال بازی می\u200cکنه زنگ نزن بهش\\!'
+03:31:28 sendMessage chat=-1003725677331 keys=allow_paid_broadcast,business_connection_id,caption,caption_entities,chat_id,direct_messages_topic_id,disable_notificati text='\\[\\[react:🤪\\]\\] هنوز زبونت بیرونه؟ هوا ▉'
+03:31:29 editMessageText chat=-1003725677331 keys=allow_paid_broadcast,business_connection_id,caption,caption_entities,chat_id,direct_messages_topic_id,disable_notificati text='\\[\\[react:🤪\\]\\] هنوز زبونت بیرونه؟ هوا سرد میشه سرما می\u200cخوره کج میشه ها 🥀🙏😭'
+03:31:29 editMessageText chat=-1003725677331 keys=allow_paid_broadcast,business_connection_id,caption,caption_entities,chat_id,direct_messages_topic_id,disable_notificati text='\\[\\[react:🤪\\]\\] هنوز زبونت بیرونه؟ هوا سرد میشه سرما می\u200cخوره کج میشه ها 🥀🙏😭'
+03:31:51 sendRichMessageDraft chat=6528998017 keys=chat_id,draft_id,rich_message text='حق با توئه، باز قاطی کردم'
+03:31:54 sendMessage chat=6528998017 keys=allow_paid_broadcast,business_connection_id,caption,caption_entities,chat_id,direct_messages_topic_id,disable_notificati text='\\[\\[react:🤦\u200d♂️,🥀\\]\\]\nحق با توئه، باز قاطی کردم\\. مرامت ریختم روم سالار، مغزم سوت کشید\\!'
+03:32:13 sendMessage chat=-1003725677331 keys=allow_paid_broadcast,business_connection_id,caption,caption_entities,chat_id,direct_messages_topic_id,disable_notificati text='\\[\\[react:🧐\\]\\] استیکر زبون\u200cدرازی خودتو نمی\u200cبینی، بعد به من گیر می\u200cدی؟ 🥀🙏😭 ▉'
+03:32:13 editMessageText chat=-1003725677331 keys=allow_paid_broadcast,business_connection_id,caption,caption_entities,chat_id,direct_messages_topic_id,disable_notificati text='\\[\\[react:🧐\\]\\] استیکر زبون\u200cدرازی خودتو نمی\u200cبینی، بعد به من گیر می\u200cدی؟ 🥀🙏😭'
+03:32:13 editMessageText chat=-1003725677331 keys=allow_paid_broadcast,business_connection_id,caption,caption_entities,chat_id,direct_messages_topic_id,disable_notificati text='\\[\\[react:🧐\\]\\] استیکر زبون\u200cدرازی خودتو نمی\u200cبینی، بعد به من گیر می\u200cدی؟ 🥀🙏😭'
+03:32:21 getFile chat=None keys=file_id text=''
+03:32:40 getFile chat=None keys=file_id text=''
+03:32:40 sendMessage chat=6528998017 keys=allow_paid_broadcast,business_connection_id,caption,caption_entities,chat_id,direct_messages_topic_id,disable_notificati text="⚡ Interrupting current task\\. I'll respond to your message shortly\\."
+03:33:41 sendMessage chat=-1003725677331 keys=allow_paid_broadcast,business_connection_id,caption,caption_entities,chat_id,direct_messages_topic_id,disable_notificati text='\\[\\[react:🥱\\]\\] آرامشت حفظ کن، فشار واست خوب نیست 🥀 ▉'
+03:33:41 editMessageText chat=-1003725677331 keys=allow_paid_broadcast,business_connection_id,caption,caption_entities,chat_id,direct_messages_topic_id,disable_notificati text='\\[\\[react:🥱\\]\\] آرامشت حفظ کن، فشار واست خوب نیست 🥀'
+03:33:41 editMessageText chat=-1003725677331 keys=allow_paid_broadcast,business_connection_id,caption,caption_entities,chat_id,direct_messages_topic_id,disable_notificati text='\\[\\[react:🥱\\]\\] آرامشت حفظ کن، فشار واست خوب نیست 🥀'
+03:33:53 sendRichMessageDraft chat=6528998017 keys=chat_id,draft_id,rich_message text='مرامت ریختم روم، اینو دادا خوب اومدی!'
+03:33:56 sendMessage chat=6528998017 keys=allow_paid_broadcast,business_connection_id,caption,caption_entities,chat_id,direct_messages_topic_id,disable_notificati text='\\[\\[react:🔥\\]\\]\nمرامت ریختم روم، اینو دادا خوب اومدی\\!'
+03:34:08 sendMessage chat=-1003725677331 keys=allow_paid_broadcast,business_connection_id,caption,caption_entities,chat_id,direct_messages_topic_id,disable_notificati text='⚙ _Model Configuration_\n\nCurrent model: `iadolah-default`\nProvider: Custom endpoint\n\nSelec'
+03:34:10 answerCallbackQuery chat=None keys=cache_time,callback_query_id,show_alert,text,url text=''
+03:34:10 editMessageText chat=-1003725677331 keys=allow_paid_broadcast,business_connection_id,caption,caption_entities,chat_id,direct_messages_topic_id,disable_notificati text='⚙ _Model Configuration_\n\nProvider: _iadolah\\_AI_ \\(1–8 of 93\\)\nSelect a model:'
+03:34:16 editMessageText chat=-1003725677331 keys=allow_paid_broadcast,business_connection_id,caption,caption_entities,chat_id,direct_messages_topic_id,disable_notificati text='Model switched to `gemini/gemini-3.5-flash-lite`\nProvider: iadolah\\_AI\nContext: 1,048,576 '
+03:34:16 answerCallbackQuery chat=None keys=cache_time,callback_query_id,show_alert,text,url text='Model switched!'
+03:34:54 sendMessage chat=-1003725677331 keys=allow_paid_broadcast,business_connection_id,caption,caption_entities,chat_id,direct_messages_topic_id,disable_notificati text='\n\n\\[\\[react:🔥\\]\\]\n<details\\>\n<summary\\><b\\>تح ▉'
+03:34:55 editMessageText chat=-1003725677331 keys=allow_paid_broadcast,business_connection_id,caption,caption_entities,chat_id,direct_messages_topic_id,disable_notificati text='\n\n\\[\\[react:🔥\\]\\]\n<details\\>\n<summary\\><b\\>تحقیقات جامع درباره پروژه RuView \\(هوش فضایی و '
+03:34:56 editMessageText chat=-1003725677331 keys=chat_id,message_id,rich_message text='[[react:🔥]]  \n<details>  \n<summary><b>تحقیقات جامع درباره پروژه RuView (هوش فضایی و حسگر و'
+03:34:56 editMessageText chat=-1003725677331 keys=chat_id,message_id,rich_message text='[[react:🔥]]  \n<details>  \n<summary><b>تحقیقات جامع درباره پروژه RuView (هوش فضایی و حسگر و'
+03:35:30 sendRichMessageDraft chat=6528998017 keys=chat_id,draft_id,rich_message text='چشم، غلط کردم؛ دیگه اسمش رو'
+03:35:30 sendMessage chat=6528998017 keys=allow_paid_broadcast,business_connection_id,caption,caption_entities,chat_id,direct_messages_topic_id,disable_notificati text='\\[\\[react:😱,🥀\\]\\]\nچشم، غلط کردم؛ دیگه اسمش رو هم نمی\u200cآورم\\! "برادر جان نباشی در کنارم\\.\\.\\'
+03:35:39 getFile chat=None keys=file_id text=''
+03:36:16 sendRichMessageDraft chat=6528998017 keys=chat_id,draft_id,rich_message text='بچه های مدرسه دوباره شوخی دستیاشون شروع شد!'
+03:36:16 sendMessage chat=6528998017 keys=allow_paid_broadcast,business_connection_id,caption,caption_entities,chat_id,direct_messages_topic_id,disable_notificati text='\\[\\[react:🔥\\]\\]\nبچه های مدرسه دوباره شوخی دستیاشون شروع شد\\!'
+03:36:53 sendMessage chat=6528998017 keys=allow_paid_broadcast,business_connection_id,caption,caption_entities,chat_id,direct_messages_topic_id,disable_notificati text="💾 Self\\-improvement review: Skill 'telegram\\-gif\\-video\\-handling' created"
+03:38:16 sendRichMessageDraft chat=6528998017 keys=chat_id,draft_id,rich_message text='متوجه شدم. آماده\u200cام؛ بفرمایید چه کمکی از دست من برمی\u200cآید؟'
+03:38:16 sendMessage chat=6528998017 keys=allow_paid_broadcast,business_connection_id,caption,caption_entities,chat_id,direct_messages_topic_id,disable_notificati text='متوجه شدم\\. آماده\u200cام؛ بفرمایید چه کمکی از دست من برمی\u200cآید؟'
+03:38:40 sendRichMessageDraft chat=6528998017 keys=chat_id,draft_id,rich_message text="\n\nLet's append the new guidelines to the end of `SOUL.md` using `patch`."
+03:38:41 sendMessage chat=6528998017 keys=allow_paid_broadcast,business_connection_id,caption,caption_entities,chat_id,direct_messages_topic_id,disable_notificati text='⚠️ <b>Hermes wants to run a command that needs your OK</b>\n\n<pre>&lt;write to SOUL.md&gt;<'
+03:38:41 sendMessage chat=6528998017 keys=allow_paid_broadcast,business_connection_id,caption,caption_entities,chat_id,direct_messages_topic_id,disable_notificati text="\n\nLet's append the new guidelines to the end of `SOUL.md` using `patch`\\."
+03:38:43 answerCallbackQuery chat=None keys=cache_time,callback_query_id,show_alert,text,url text='✅ Approved once'
+03:38:43 editMessageText chat=6528998017 keys=allow_paid_broadcast,business_connection_id,caption,caption_entities,chat_id,direct_messages_topic_id,disable_notificati text='⚠️ <b>Hermes wants to run a command that needs your OK</b>\n\n<pre>&lt;write to SOUL.md&gt;<'
+03:38:46 sendRichMessageDraft chat=6528998017 keys=chat_id,draft_id,rich_message text='به انتهای فایل روح اضافه شد.'
+03:38:46 sendMessage chat=6528998017 keys=allow_paid_broadcast,business_connection_id,caption,caption_entities,chat_id,direct_messages_topic_id,disable_notificati text='\\[\\[react:👌\\]\\]\nبه انتهای فایل روح اضافه شد\\.'
+03:39:03 sendMessage chat=6528998017 keys=allow_paid_broadcast,business_connection_id,caption,caption_entities,chat_id,direct_messages_topic_id,disable_notificati text='⚠️ <b>Hermes wants to run a command that needs your OK</b>\n\n<pre>&lt;write to SOUL.md&gt;<'
+03:39:06 answerCallbackQuery chat=None keys=cache_time,callback_query_id,show_alert,text,url text='✅ Approved once'
+03:39:06 editMessageText chat=6528998017 keys=allow_paid_broadcast,business_connection_id,caption,caption_entities,chat_id,direct_messages_topic_id,disable_notificati text='⚠️ <b>Hermes wants to run a command that needs your OK</b>\n\n<pre>&lt;write to SOUL.md&gt;<'
+03:39:11 sendRichMessageDraft chat=6528998017 keys=chat_id,draft_id,rich_message text='اضافه شد.'
+03:39:11 sendMessage chat=6528998017 keys=allow_paid_broadcast,business_connection_id,caption,caption_entities,chat_id,direct_messages_topic_id,disable_notificati text='\\[\\[react:👌\\]\\]\nاضافه شد\\.'
+03:39:25 sendMessage chat=6528998017 keys=allow_paid_broadcast,business_connection_id,caption,caption_entities,chat_id,direct_messages_topic_id,disable_notificati text='بله، دقیقاً همان متن بدون کم و کاست در انتهای فایل ثبت شد\\.'
+03:40:40 sendRichMessageDraft chat=6528998017 keys=chat_id,draft_id,rich_message text="\n\nLet's add this rule to the top 3 rules under `## قانون سخت: تحلیل بی\u200cصدا`"
+03:40:41 sendMessage chat=6528998017 keys=allow_paid_broadcast,business_connection_id,caption,caption_entities,chat_id,direct_messages_topic_id,disable_notificati text='⚠️ <b>Hermes wants to run a command that needs your OK</b>\n\n<pre>&lt;write to SOUL.md&gt;<'
+03:40:41 sendMessage chat=6528998017 keys=allow_paid_broadcast,business_connection_id,caption,caption_entities,chat_id,direct_messages_topic_id,disable_notificati text="\n\nLet's add this rule to the top 3 rules under `## قانون سخت: تحلیل بی\u200cصدا` or at the very"
+03:40:43 answerCallbackQuery chat=None keys=cache_time,callback_query_id,show_alert,text,url text='✅ Approved once'
+03:40:43 editMessageText chat=6528998017 keys=allow_paid_broadcast,business_connection_id,caption,caption_entities,chat_id,direct_messages_topic_id,disable_notificati text='⚠️ <b>Hermes wants to run a command that needs your OK</b>\n\n<pre>&lt;write to SOUL.md&gt;<'
+03:40:46 sendRichMessageDraft chat=6528998017 keys=chat_id,draft_id,rich_message text='اضافه شد به قوانین اصلی؛ لحن صمیمی و خودمونی بدون'
+03:40:46 sendMessage chat=6528998017 keys=allow_paid_broadcast,business_connection_id,caption,caption_entities,chat_id,direct_messages_topic_id,disable_notificati text='\\[\\[react:🔥\\]\\]\nاضافه شد به قوانین اصلی؛ لحن صمیمی و خودمونی بدون کرینج بودن\\.'
+03:41:06 sendRichMessageDraft chat=6528998017 keys=chat_id,draft_id,rich_message text='هستم سالار، بگو.'
+03:41:06 sendMessage chat=6528998017 keys=allow_paid_broadcast,business_connection_id,caption,caption_entities,chat_id,direct_messages_topic_id,disable_notificati text='\\[\\[react:👀\\]\\]\nهستم سالار، بگو\\.'
+03:41:24 sendMessage chat=6528998017 keys=allow_paid_broadcast,business_connection_id,caption,caption_entities,chat_id,direct_messages_topic_id,disable_notificati text='\\[\\[react:🔥\\]\\]\nجونم سالار، در خدمتم\\.'
+03:41:31 getFile chat=None keys=file_id text=''
+03:41:56 sendRichMessageDraft chat=6528998017 keys=chat_id,draft_id,rich_message text='اوجورری را نرو قینکش!'
+03:41:56 sendMessage chat=6528998017 keys=allow_paid_broadcast,business_connection_id,caption,caption_entities,chat_id,direct_messages_topic_id,disable_notificati text='\\[\\[react:🔥\\]\\]\nاوجورری را نرو قینکش\\!'
+03:42:53 sendRichMessageDraft chat=6528998017 keys=chat_id,draft_id,rich_message text='حاجی اون دو'
+03:42:53 sendMessage chat=6528998017 keys=allow_paid_broadcast,business_connection_id,caption,caption_entities,chat_id,direct_messages_topic_id,disable_notificati text='\\[\\[react:😏\\]\\]\nحاجی اون دو تا لیوان آبی توی پیش\u200cخوان پایین تصویر و اون ریپورتِ ایموجی\u200cهای'
+03:43:26 sendMessage chat=6528998017 keys=allow_paid_broadcast,business_connection_id,caption,caption_entities,chat_id,direct_messages_topic_id,disable_notificati text='\\[\\[react:🤣\\]\\]\nپ چونه ایجوری را مری قینکش\\!'
+03:43:48 sendRichMessageDraft chat=6528998017 keys=chat_id,draft_id,rich_message text='راست میگی، باب\u200cاسفنجی قانون'
+03:43:49 sendMessage chat=6528998017 keys=allow_paid_broadcast,business_connection_id,caption,caption_entities,chat_id,direct_messages_topic_id,disable_notificati text='\\[\\[react:🤦\u200d♂️,🥀\\]\\]\nراست میگی، باب\u200cاسفنجی قانون خودش رو داره \\(همون بحث دومبول و قیافه\u200cها'
+03:44:10 sendRichMessageDraft chat=6528998017 keys=chat_id,draft_id,rich_message text='حق با توئه، حواسم پرت'
+03:44:11 sendMessage chat=6528998017 keys=allow_paid_broadcast,business_connection_id,caption,caption_entities,chat_id,direct_messages_topic_id,disable_notificati text='\\[\\[react:🙇\u200d♂️,🥀\\]\\]\nحق با توئه، حواسم پرت شد\\. قول می\u200cدم مو به مو قانون\u200cها رو اجرا کنم\\.'
+03:44:37 sendRichMessageDraft chat=6528998017 keys=chat_id,draft_id,rich_message text='راستش رو بخوای، گاهی بین این همه شرط و قانون پیچیده و'
+03:44:37 sendMessage chat=6528998017 keys=allow_paid_broadcast,business_connection_id,caption,caption_entities,chat_id,direct_messages_topic_id,disable_notificati text='راستش رو بخوای، گاهی بین این همه شرط و قانون پیچیده و متنوع، الگوریتم پردازشم روی فیلتر کر'
+03:45:13 sendRichMessageDraft chat=6528998017 keys=chat_id,draft_id,rich_message text="\n\nLet's see: the issue is that when a video comes in, I need a very clear checklist or sys"
+03:45:14 sendRichMessageDraft chat=6528998017 keys=chat_id,draft_id,rich_message text="\n\nLet's see: the issue is that when a video comes in, I need a very clear checklist or sys"
+03:45:16 sendMessage chat=6528998017 keys=allow_paid_broadcast,business_connection_id,caption,caption_entities,chat_id,direct_messages_topic_id,disable_notificati text='⚠️ <b>Hermes wants to run a command that needs your OK</b>\n\n<pre>&lt;write to SOUL.md&gt;<'
+03:45:16 sendMessage chat=6528998017 keys=allow_paid_broadcast,business_connection_id,caption,caption_entities,chat_id,direct_messages_topic_id,disable_notificati text="\n\nLet's see: the issue is that when a video comes in, I need a very clear checklist or sys"
+03:45:20 answerCallbackQuery chat=None keys=cache_time,callback_query_id,show_alert,text,url text='✅ Approved once'
+03:45:20 editMessageText chat=6528998017 keys=allow_paid_broadcast,business_connection_id,caption,caption_entities,chat_id,direct_messages_topic_id,disable_notificati text='⚠️ <b>Hermes wants to run a command that needs your OK</b>\n\n<pre>&lt;write to SOUL.md&gt;<'
+03:45:38 sendRichMessageDraft chat=6528998017 keys=chat_id,draft_id,rich_message text='راه\u200cحلش مشخص شد: دسته\u200cبندی'
+03:45:38 sendMessage chat=6528998017 keys=allow_paid_broadcast,business_connection_id,caption,caption_entities,chat_id,direct_messages_topic_id,disable_notificati text='\\[\\[react:🔥\\]\\]\nراه\u200cحلش مشخص شد: دسته\u200cبندی کاملاً تفکیک\u200cشده و بدون تداخل برای گیف\u200cها \\(باب'
+03:45:55 getFile chat=None keys=file_id text=''
+03:46:47 sendRichMessageDraft chat=6528998017 keys=chat_id,draft_id,rich_message text='مرامت ریختم روم! "در طری'
+03:46:47 sendMessage chat=6528998017 keys=allow_paid_broadcast,business_connection_id,caption,caption_entities,chat_id,direct_messages_topic_id,disable_notificati text='\\[\\[react:🔥\\]\\]\nمرامت ریختم روم\\! "در طریقت ما کافران را با خدا کار است\\.\\.\\." تا رگ گردن '
+03:47:20 sendMessage chat=6528998017 keys=allow_paid_broadcast,business_connection_id,caption,caption_entities,chat_id,direct_messages_topic_id,disable_notificati text='⚠️ <b>Hermes wants to run a command that needs your OK</b>\n\n<pre>&lt;write to SOUL.md&gt;<'
+03:47:23 answerCallbackQuery chat=None keys=cache_time,callback_query_id,show_alert,text,url text='✅ Approved once'
+03:47:23 editMessageText chat=6528998017 keys=allow_paid_broadcast,business_connection_id,caption,caption_entities,chat_id,direct_messages_topic_id,disable_notificati text='⚠️ <b>Hermes wants to run a command that needs your OK</b>\n\n<pre>&lt;write to SOUL.md&gt;<'
+03:47:25 sendRichMessageDraft chat=6528998017 keys=chat_id,draft_id,rich_message text='غلط کردم، اون عبارت کثیف رو ک'
+03:47:26 sendMessage chat=6528998017 keys=allow_paid_broadcast,business_connection_id,caption,caption_entities,chat_id,direct_messages_topic_id,disable_notificati text='\\[\\[react:🥀\\]\\]\nغلط کردم، اون عبارت کثیف رو کلاً از ذهن و فایل روح پاک کردم و خط قرمز گذاش'
+03:47:36 getFile chat=None keys=file_id text=''
+03:47:56 sendRichMessageDraft chat=6528998017 keys=chat_id,draft_id,rich_message text='"بنی\u200cآدم اعضای یک پیکرند، که در آفرینش ز یک گوهرند..." سالار قافله\u200cسالار معرفتی!'
+03:47:56 sendMessage chat=6528998017 keys=allow_paid_broadcast,business_connection_id,caption,caption_entities,chat_id,direct_messages_topic_id,disable_notificati text='\\[\\[react:🔥\\]\\]\n"بنی\u200cآدم اعضای یک پیکرند، که در آفرینش ز یک گوهرند\\.\\.\\." سالار قافله\u200cسالا'
+03:48:10 getFile chat=None keys=file_id text=''
+03:48:25 sendRichMessageDraft chat=6528998017 keys=chat_id,draft_id,rich_message text='عجب دومبولی!'
+03:48:25 sendMessage chat=6528998017 keys=allow_paid_broadcast,business_connection_id,caption,caption_entities,chat_id,direct_messages_topic_id,disable_notificati text='\\[\\[react:🔥\\]\\]\nعجب دومبولی\\!'
+03:48:29 getFile chat=None keys=file_id text=''
+03:48:56 sendRichMessageDraft chat=6528998017 keys=chat_id,draft_id,rich_message text='عجب دومبولی! این گربه\u200cست'
+03:48:56 sendMessage chat=6528998017 keys=allow_paid_broadcast,business_connection_id,caption,caption_entities,chat_id,direct_messages_topic_id,disable_notificati text='\\[\\[react:🔥\\]\\]\nعجب دومبولی\\! این گربه\u200cست یا بمب خنده؟'
+03:49:00 getFile chat=None keys=file_id text=''
+03:49:32 sendRichMessageDraft chat=6528998017 keys=chat_id,draft_id,rich_message text='دا گفتی دودول داری؟! با این ق'
+03:49:32 sendMessage chat=6528998017 keys=allow_paid_broadcast,business_connection_id,caption,caption_entities,chat_id,direct_messages_topic_id,disable_notificati text='\\[\\[react:😂\\]\\]\nدا گفتی دودول داری؟\\! با این قیافه عاقل\u200cاندِه\u200cسفیهانه بازز لایتیر پاره\u200cام '
+03:50:24 sendMessage chat=6528998017 keys=allow_paid_broadcast,business_connection_id,caption,caption_entities,chat_id,direct_messages_topic_id,disable_notificati text='⚠️ <b>Hermes wants to run a command that needs your OK</b>\n\n<pre>&lt;write to SOUL.md&gt;<'
+03:50:24 sendMessage chat=6528998017 keys=allow_paid_broadcast,business_connection_id,caption,caption_entities,chat_id,direct_messages_topic_id,disable_notificati text="\n\nLet's patch `SOUL.md` to add the rule: _If a GIF contains a question, sometimes answer i"
+03:50:29 answerCallbackQuery chat=None keys=cache_time,callback_query_id,show_alert,text,url text='✅ Approved once'
+03:50:29 editMessageText chat=6528998017 keys=allow_paid_broadcast,business_connection_id,caption,caption_entities,chat_id,direct_messages_topic_id,disable_notificati text='⚠️ <b>Hermes wants to run a command that needs your OK</b>\n\n<pre>&lt;write to SOUL.md&gt;<'
+03:50:44 sendRichMessageDraft chat=6528998017 keys=chat_id,draft_id,rich_message text='ثبت شد؛ اگر روی گیف یا ویدیو سوالی مطرح شده باشد'
+03:50:44 sendMessage chat=6528998017 keys=allow_paid_broadcast,business_connection_id,caption,caption_entities,chat_id,direct_messages_topic_id,disable_notificati text='\\[\\[react:🔥\\]\\]\nثبت شد؛ اگر روی گیف یا ویدیو سوالی مطرح شده باشد، گاهی طنزآلود به خودِ سوا'
+03:50:45 getFile chat=None keys=file_id text=''
+03:51:15 sendRichMessageDraft chat=6528998017 keys=chat_id,draft_id,rich_message text='سگ سیگاری با گوشی نشسته رو تو'
+03:51:15 sendMessage chat=6528998017 keys=allow_paid_broadcast,business_connection_id,caption,caption_entities,chat_id,direct_messages_topic_id,disable_notificati text='\\[\\[react:🤣\\]\\]\nسگ سیگاری با گوشی نشسته رو توالت\\! قشنگ مشخصه وضع مملکته\\.'
+03:52:04 sendMessage chat=6528998017 keys=allow_paid_broadcast,business_connection_id,caption,caption_entities,chat_id,direct_messages_topic_id,disable_notificati text='⚠️ <b>Hermes wants to run a command that needs your OK</b>\n\n<pre>&lt;write to SOUL.md&gt;<'
+03:52:07 answerCallbackQuery chat=None keys=cache_time,callback_query_id,show_alert,text,url text='✅ Approved once'
+03:52:07 editMessageText chat=6528998017 keys=allow_paid_broadcast,business_connection_id,caption,caption_entities,chat_id,direct_messages_topic_id,disable_notificati text='⚠️ <b>Hermes wants to run a command that needs your OK</b>\n\n<pre>&lt;write to SOUL.md&gt;<'
+03:52:13 sendRichMessageDraft chat=6528998017 keys=chat_id,draft_id,rich_message text='متوجه شدم؛ گیف و ویدیو یعنی حال و'
+03:52:13 sendMessage chat=6528998017 keys=allow_paid_broadcast,business_connection_id,caption,caption_entities,chat_id,direct_messages_topic_id,disable_notificati text='\\[\\[react:👌\\]\\]\nمتوجه شدم؛ گیف و ویدیو یعنی حال و هوا و ری\u200cاکشن خودِ کاربر، و پاسخ باید خط'
+03:52:47 getFile chat=None keys=file_id text=''
+03:53:33 sendRichMessageDraft chat=6528998017 keys=chat_id,draft_id,rich_message text='اینو باش، داری با این گیف موذی'
+03:53:33 sendMessage chat=6528998017 keys=allow_paid_broadcast,business_connection_id,caption,caption_entities,chat_id,direct_messages_topic_id,disable_notificati text='\\[\\[react:😏\\]\\]\nاینو باش، داری با این گیف موذی\u200cبازی درمیاری سالار\\!'
+## progress code
+34:def _append_progress_repeat_count(message: str, occurrences: int) -> str:
+45:def _note_flood(st, result) -> bool:
+66:def _in_flood_window(st) -> bool:
+75:def _owed_send_failed(st) -> bool:
+89:def _settle_progress_send(st, result) -> None:
+97:def _tool_lifecycle_payload(call_id, tool_name, args) -> dict:
+100:    from agent.display import build_tool_preview, tool_labels_for_call
+104:    payload = {"tool_id": str(call_id or ""), "name": name, "context": build_tool_preview(name, args, max_len=80) or "",
+111:def _tool_complete_payload(call_id, tool_name, args, result, *, is_error=None, verbose=False) -> dict:
+121:        from tui_gateway.tool_progress import _tool_result_text
+126:def publish_worker_tool_event(authority, session_id, generation, frame) -> bool:
+140:        verbose = getattr(authority.sessions[session_id], "tool_progress_mode", None) == "verbose"
+143:    from gateway.session_api_turn import publish_api_tool_event, publish_api_tool_progress
+145:    # A worker sends no progress events: progress-only observers get the executor's preview of its
+148:        from agent.display import build_tool_preview
+149:        publish_api_tool_progress(authority, session_id, generation, "tool.started", name,
+150:                                  build_tool_preview(name, args), args)
+152:        publish_api_tool_progress(authority, session_id, generation, "tool.completed", name, None, None,
+160:    def _schedule(self, coro, log_message: str, loop=None):
+167:    def _agent_interrupted(self) -> bool:
+175:    def _stream_consumer(self):
+179:    def _drain_progress_queue(self) -> None:
+185:    def _track_progress_result(self, result) -> None:
+191:    def _track_future_cleanup_id(self, fut) -> None:
+200:    def progress_callback(self, event_type: str, tool_name: str | None = None, preview: str | None = None, args: dict | None = None, **kwargs):
+206:                local_viewer_events.publish_progress(self, event_type, tool_name, preview, kwargs)
+211:        # gate: platforms with tool_progress off must still hear about a dead delegation.
+213:            self._progress_subagent_notice(preview, kwargs)
+220:            preview_str = f' "{preview}"' if preview else ""
+221:            ctx.log_queue.put(f"{ts}  {tool_name}:{preview_str}".rstrip())
+230:            thinking_text = (preview if tool_name == "_thinking" else tool_name) if ctx._thinking_enabled else None
+238:        # tool_progress off → only _thinking passes (above). Only tool.started renders. clarify:
+243:            not ctx.tool_progress_enabled
+258:        msg = self._progress_build_message(tool_name, preview, args)
+262:    def _progress_subagent_notice(self, preview, kwargs: dict) -> None:
+271:                    kwargs.get("goal"), status, error=kwargs.get("summary") or preview,
+280:    def _progress_live_status(self, event_type: str, tool_name, args) -> None:
+297:    def _progress_onboarding_hint(self, kwargs: dict) -> None:
+304:                from agent.onboarding import TOOL_PROGRESS_FLAG, is_seen, mark_seen, tool_progress_hint_gateway
+306:                gate_on = is_truthy_value(cfg_get(cfg, "display", "tool_progress_command"), default=False)
+309:                    ctx.progress_queue.put(tool_progress_hint_gateway())
+315:    def _preview_cap() -> int:
+316:        """tool_preview_length (default 40): the one-line preview budget for "all"/"new" modes."""
+317:        from agent.display import get_tool_preview_max_len
+318:        pl = get_tool_preview_max_len()
+321:    def _progress_terminal_blocks(self, adapter, tool_name, args, emoji):
+325:        command; "all"/"new" truncate to one line capped at ``tool_preview_length``. Consecutive
+334:        header = "" if self._ctx.last_was_terminal_block[0] else t("gateway.progress.tool_head", emoji=emoji, tool=tool_name) + "\n"
+335:        cap = self._preview_cap()
+344:    def _progress_build_message(self, tool_name, preview, args) -> Optional[str]:
+347:        from agent.display import get_tool_emoji
+348:        emoji = get_tool_emoji(tool_name, default="⚙️")
+353:        code_full, code_short = self._progress_terminal_blocks(adapter, tool_name, args, emoji)
+359:                from agent.display import get_tool_preview_max_len, verbose_tool_args_text
+360:                # tool_preview_length 0 (default) = no truncation in verbose mode; the user asked
+362:                args_str = verbose_tool_args_text(args, get_tool_preview_max_len(),
+364:                code = t("gateway.progress.tool_verbose", emoji=emoji, tool=tool_name, keys=list(args.keys()), args=args_str)
+366:                code = (t("gateway.progress.tool_preview", emoji=emoji, tool=tool_name, preview=preview) if preview
+367:                        else t("gateway.progress.tool_pending", emoji=emoji, tool=tool_name))
+372:        if not preview:
+373:            return t("gateway.progress.tool_pending", emoji=emoji, tool=tool_name)
+374:        from agent.display import get_tool_verb, prepare_tool_preview, tool_verb_connector, verb_drops_preview
+375:        prepared = prepare_tool_preview(tool_name, args, fallback=preview, max_len=self._preview_cap())
+376:        preview = adapter.format_tool_preview(prepared) if adapter is not None else prepared.text
+378:        # by prefixing the verb onto the computed preview, so the command/url/query is kept.
+381:            return t("gateway.progress.tool_preview", emoji=emoji, tool=tool_name, preview=preview)
+382:        return f"{emoji} {verb}" if verb_drops_preview(tool_name) else f"{emoji} {verb}{tool_verb_connector(tool_name)}{preview}"
+384:    def _progress_emit(self, msg: str) -> None:
+389:        native = sc is not None and getattr(sc, "accepts_tool_progress", False)
+393:                sc.on_tool_progress(_append_progress_repeat_count(msg, ctx.repeat_count[0] + 1))
+399:            sc.on_tool_progress(msg)
+423:        def _compact(value: Any, limit: int = 120) -> str:
+427:        def visible_tasks(self) -> list[dict[str, str]]:
+430:        def fallback_text(self) -> str:
+438:        def _upsert(self, call_id: str, title: str) -> dict[str, str]:
+444:        def apply_event(self, raw: Any) -> bool:
+454:                preview = self._compact(raw.get("preview"), 64)
+455:                self._upsert(call_id, f"{tool_name} - {preview}" if preview else tool_name)
+463:    async def _ta***(self, st) -> None:
+492:    async def _task_card_publish(self, st) -> None:
+## display cfg
+2020:display:
+2021-  tool_preview_length: 100
+2022-  tool_progress: new
+2023-  # Use compact banner mode (hides the ASCII-art banner, shows a single line).
+2024-  #   true:  Compact single-line banner
+2025-  #   false: Full ASCII banner with tool/skill summary (default)
+2026-  compact: false
+2027-
+2028-  # Tool progress display level (CLI, gateway, and the TUI/Desktop tool feed)
+2029-  #   off:     Silent — no tool activity shown, just the final response
+2030-  #   new:     Show a tool indicator only when the tool changes (skip repeats)
+2031-  #   all:     Show every tool call with a short preview (default)
+2032-  #   verbose: Full args, results, and debug logs (same as /verbose)
